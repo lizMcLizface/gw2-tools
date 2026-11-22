@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spirit Shard Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Spirit Shard Calculator</h1>
+    <p class="sub">Mystic Forge T5 → T6 promotion profit, with live Trading Post prices</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <div class="field">
+        <label for="buyMode">Buy ingredients via</label>
+        <select id="buyMode">
+          <option value="buy">Buy orders (cheaper, slow)</option>
+          <option value="sell">Instant buy (from listings)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sellMode">Sell output via</label>
+        <select id="sellMode">
+          <option value="sell">Sell listings (higher, slow)</option>
+          <option value="buy">Instant sell (to buy orders)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="shards">Spirit shards to spend</label>
+        <input id="shards" type="number" min="0" step="1" value="100">
+      </div>
+      <div class="field check">
+        <label><input id="fees" type="checkbox" checked> Apply 15% TP fees on output</label>
+      </div>
+      <div class="field actions">
+        <button id="refresh" type="button">Refresh prices</button>
+        <span id="status" class="status"></span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="table-head">
+        <h2>Fine materials</h2>
+        <span class="recipe" data-group="fine"></span>
+      </div>
+      <div class="scroll"><table id="table-fine"></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="table-head">
+        <h2>Common materials</h2>
+        <span class="recipe" data-group="common"></span>
+      </div>
+      <div class="scroll"><table id="table-common"></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="table-head">
+        <h2>Spending plan</h2>
+        <span class="recipe">Shards split evenly across the ticked materials. Quantities in stacks of 250.</span>
+        <button id="copyPlan" type="button" class="secondary small">Copy shopping list</button>
+      </div>
+      <div id="plan"></div>
+    </section>
+
+    <section class="panel">
+      <div class="table-head">
+        <h2>Craft target</h2>
+        <span class="recipe">Cost to end up with a given amount of each ticked T6 material, bought with buy orders.</span>
+      </div>
+      <div class="controls compact">
+        <div class="field">
+          <label for="target">Target amount of each T6</label>
+          <input id="target" type="number" min="1" step="1" value="600">
+        </div>
+        <div class="field check">
+          <label><input id="targetUseStorage" type="checkbox" checked> Subtract what's in storage (needs API key)</label>
+        </div>
+      </div>
+      <div id="targetOut"></div>
+    </section>
+
+    <details class="panel">
+      <summary>Recipe settings</summary>
+      <p class="note">Defaults are the usual Mystic Forge promotion recipe values. Edit them if the game changes; changes are saved in this browser.</p>
+      <div id="recipeSettings" class="recipe-grid"></div>
+      <button id="resetRecipes" type="button" class="secondary">Reset to defaults</button>
+    </details>
+
+    <details class="panel" id="accountPanel">
+      <summary>Account (optional API key)</summary>
+      <p class="note">Prices don't need a key. If you add one with <code>account</code>, <code>wallet</code> and <code>inventories</code> permissions, the page shows your spirit shards and how many promotions your material storage covers. The key is stored only in this browser.</p>
+      <div class="field inline">
+        <input id="apiKey" type="password" placeholder="Paste API key" autocomplete="off" spellcheck="false">
+        <button id="saveKey" type="button">Save</button>
+        <button id="clearKey" type="button" class="secondary">Clear</button>
+      </div>
+      <div id="accountInfo" class="note"></div>
+    </details>
+  </main>
+
+  <footer>
+    Prices from <code>api.guildwars2.com/v2/commerce/prices</code>. Philosopher's Stones cost 1 spirit shard per 10 from Miyani at the Mystic Forge.
+    Profit is an expected value based on the average yield.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

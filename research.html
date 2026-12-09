@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Note Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav class="nav"><a href="index.html">Spirit shards</a><a href="research.html" aria-current="page">Research notes</a><a href="provisioner.html">Provisioner tokens</a></nav>
+    <h1>Research Note Calculator</h1>
+    <p class="sub">Cheapest crafts to turn into Research Notes, with live Trading Post prices</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <div class="field">
+        <label for="buyMode">Buy materials via</label>
+        <select id="buyMode">
+          <option value="buy">Buy orders (cheaper, slow)</option>
+          <option value="sell">Instant buy (from listings)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="karma">Karma-only ingredients</label>
+        <select id="karma">
+          <option value="free">Count as free (paid in karma)</option>
+          <option value="exclude">Skip recipes that need them</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="discipline">Discipline</label>
+        <select id="discipline"><option value="">All</option></select>
+      </div>
+      <div class="field">
+        <label for="search">Search</label>
+        <input id="search" type="search" placeholder="Item name" autocomplete="off">
+      </div>
+      <div class="field check">
+        <label><input id="hideSheets" type="checkbox"> Hide recipes that need a recipe sheet</label>
+        <label><input id="showAll" type="checkbox"> Show items that can't be priced</label>
+      </div>
+      <div class="field actions">
+        <button id="refresh" type="button">Refresh prices</button>
+        <span id="status" class="status"></span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="table-head">
+        <h2>Cost per Research Note</h2>
+        <span class="recipe">Craft with "Automatically salvage output with a research kit" ticked (no kit used), or buy the item on the TP and salvage it with a Research Kit. Click a row to plan with it.</span>
+      </div>
+      <div class="scroll"><table id="table"></table></div>
+      <p class="note" id="tableNote"></p>
+    </section>
+
+    <section class="panel">
+      <div class="table-head">
+        <h2>Plan</h2>
+        <span class="recipe">Shopping list for a number of notes using the selected item.</span>
+        <button id="copyPlan" type="button" class="secondary small">Copy shopping list</button>
+      </div>
+      <div class="controls compact">
+        <div class="field">
+          <label for="notes">Research Notes wanted</label>
+          <input id="notes" type="number" min="1" step="1" value="1000">
+        </div>
+        <div class="field">
+          <label for="method">Method</label>
+          <select id="method">
+            <option value="craft">Craft and auto-research</option>
+            <option value="tp">Buy from TP and use Research Kit</option>
+          </select>
+        </div>
+        <div class="field check">
+          <label><input id="useStorage" type="checkbox" checked> Subtract what's in storage (needs API key)</label>
+        </div>
+      </div>
+      <div id="plan"></div>
+    </section>
+
+    <details class="panel">
+      <summary>Settings</summary>
+      <div class="recipe-grid">
+        <fieldset>
+          <legend>Research Kit</legend>
+          <div class="row"><span>Price (copper)</span><input id="kitPrice" type="number" min="0" step="1" value="200"></div>
+          <div class="row"><span>Charges</span><input id="kitCharges" type="number" min="1" step="1" value="250"></div>
+        </fieldset>
+      </div>
+      <p class="note">Research Kits cost 2 silver for 250 uses from Canthan and Secrets of the Obscure vendors. The kit is only needed when you salvage items you didn't craft yourself.
+        Vendor materials (thread, tin, coal, primordium, chef basics, Thermocatalytic Reagent) use the master craftsman price when it's lower than the TP.</p>
+    </details>
+
+    <details class="panel" id="accountPanel">
+      <summary>Account (optional API key)</summary>
+      <p class="note">Shared with the Spirit Shard page. A key with <code>account</code>, <code>wallet</code> and <code>inventories</code> shows your Research Notes and subtracts material storage from the shopping list. Stored only in this browser.</p>
+      <div class="field inline">
+        <input id="apiKey" type="password" placeholder="Paste API key" autocomplete="off" spellcheck="false">
+        <button id="saveKey" type="button">Save</button>
+        <button id="clearKey" type="button" class="secondary">Clear</button>
+      </div>
+      <div id="accountInfo" class="note"></div>
+    </details>
+  </main>
+
+  <footer>
+    Average note yields from the community table on the Guild Wars 2 Wiki (<em>Research Note/Salvage research</em>); recipes and prices from <code>api.guildwars2.com</code>.
+    Yields are averages, so real results vary per item. Intermediate materials are bought or crafted, whichever is cheaper.
+  </footer>
+
+  <script src="research-data.js"></script>
+  <script src="research.js"></script>
+</body>
+</html>

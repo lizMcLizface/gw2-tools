@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provisioner Token Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav class="nav"><a href="index.html">Spirit shards</a><a href="research.html">Research notes</a><a href="provisioner.html" aria-current="page">Provisioner tokens</a></nav>
+    <h1>Provisioner Token Calculator</h1>
+    <p class="sub">Cheapest trade at every Faction Provisioner and tab, with live Trading Post prices</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <div class="field">
+        <label for="buyMode">Buy materials via</label>
+        <select id="buyMode">
+          <option value="buy">Buy orders (cheaper, slow)</option>
+          <option value="sell">Instant buy (from listings)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="source">Get trade items by</label>
+        <select id="source">
+          <option value="best">Crafting or TP, whichever is cheaper</option>
+          <option value="tp">Buying the finished item on the TP</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="region">Expansion</label>
+        <select id="region"><option value="">All</option></select>
+      </div>
+      <div class="field">
+        <label for="search">Search</label>
+        <input id="search" type="search" placeholder="Map, NPC, tab or item" autocomplete="off">
+      </div>
+      <div class="field actions">
+        <button id="refresh" type="button">Refresh prices</button>
+        <span id="status" class="status"></span>
+      </div>
+    </section>
+
+    <p class="note intro">One section per expansion. Click a tab to see every item it accepts. Time-gated materials (Lump of Mithrillium, Glob of Elder Spirit Residue,
+      Spool of Thick Elonian Cord, Charged Quartz Crystal) need a daily cooldown craft, so they're listed but not priced.</p>
+    <div id="sections"></div>
+
+    <section class="panel">
+      <div class="table-head">
+        <h2>Weekly plan</h2>
+        <span class="recipe">Cheapest trades for a number of tokens this week across the selected expansion, within the trade limits. Rotation materials are left out since the offer changes daily.</span>
+        <button id="copyPlan" type="button" class="secondary small">Copy shopping list</button>
+      </div>
+      <div class="controls compact">
+        <div class="field">
+          <label for="tokens">Provisioner Tokens wanted</label>
+          <input id="tokens" type="number" min="1" step="1" value="50">
+        </div>
+        <div class="field check">
+          <label><input id="useStorage" type="checkbox" checked> Subtract what's in storage (needs API key)</label>
+        </div>
+      </div>
+      <div id="plan"></div>
+    </section>
+
+    <details class="panel">
+      <summary>Settings</summary>
+      <div class="recipe-grid">
+        <fieldset>
+          <legend>Research Notes</legend>
+          <div class="row"><span>Value per note (copper)</span><input id="noteValue" type="number" min="0" step="0.1" value="30"></div>
+        </fieldset>
+      </div>
+      <p class="note">Horn of Maguuma weapon recipes and the Wizard's Tower and rotation trades use Research Notes. Set what a note costs you; the
+        <a href="research.html">Research Notes page</a> shows the current cheapest way to make them.
+        Vendor materials (thread, Thermocatalytic Reagent, …) use the master craftsman price when it's lower than the TP.</p>
+    </details>
+
+    <details class="panel" id="accountPanel">
+      <summary>Account (optional API key)</summary>
+      <p class="note">Shared with the other pages. A key with <code>account</code>, <code>wallet</code> and <code>inventories</code> shows your Provisioner Tokens and Research Notes and subtracts material storage from the shopping list. Stored only in this browser.</p>
+      <div class="field inline">
+        <input id="apiKey" type="password" placeholder="Paste API key" autocomplete="off" spellcheck="false">
+        <button id="saveKey" type="button">Save</button>
+        <button id="clearKey" type="button" class="secondary">Clear</button>
+      </div>
+      <div id="accountInfo" class="note"></div>
+    </details>
+  </main>
+
+  <footer>
+    Provisioners, tabs and accepted items from the Guild Wars 2 Wiki (<em>Faction Provisioner</em>); recipes and prices from <code>api.guildwars2.com</code>.
+    Core Tyria and Heart of Thorns tabs allow 7 trades per week each; Secrets of the Obscure and Janthir Wilds provisioners allow one trade per day in total and give 5 tokens per weapon or armor piece.
+  </footer>
+
+  <script src="provisioner-data.js"></script>
+  <script src="provisioner.js"></script>
+</body>
+</html>

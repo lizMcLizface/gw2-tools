@@ -112,8 +112,11 @@ function recipeOf(id) {
 }
 
 // Cheapest way to get one unit: TP, vendor, or craft. {cost, how: "tp"|"vendor"|"craft"|"note"|null, sheet}
+// raw: every intermediate (ingots, inscriptions, …) is crafted from raw materials whenever it can be.
+// cheapest: buy an intermediate on the TP when that's cheaper (assumes those buy orders actually fill).
 function makeResolver() {
   const memo = new Map();
+  const raw = $("intermediates").value === "raw";
 
   function craftCost(id, stack) {
     const r = recipeOf(id);
@@ -139,23 +142,27 @@ function makeResolver() {
     if (tp < best.cost) best = { cost: tp, how: "tp" };
     if (VENDOR[id] != null && VENDOR[id] < best.cost) best = { cost: VENDOR[id], how: "vendor" };
     const c = craftCost(id, stack);
-    if (c && c.cost < best.cost) best = { cost: c.cost, how: "craft", sheet: c.sheet };
+    if (c && (c.cost < best.cost || (raw && isFinite(c.cost)))) best = { cost: c.cost, how: "craft", sheet: c.sheet };
     stack.delete(id);
     memo.set(id, best);
     return best;
   }
 
-  // How to get a trade item: whole tree when crafting is allowed, otherwise only the finished item.
+  // The item handed to the provisioner: buy it finished or craft it, whichever is cheaper
+  // (its ingredients follow the intermediates setting), or always buy it with "TP only".
   function tradeItem(id) {
     if (id === NOTE) return { cost: noteValue(), how: "note" };
-    if ($("source").value === "tp" && PV_RECIPES[id]) {
-      const tp = tpPrice(id);
-      return { cost: tp, how: isFinite(tp) ? "tp" : null };
-    }
-    return unit(id);
+    if (typeof id !== "number") return { cost: Infinity, how: null };
+    const tp = tpPrice(id);
+    let best = { cost: tp, how: isFinite(tp) ? "tp" : null };
+    if ($("source").value === "tp" && PV_RECIPES[id]) return best;
+    if (VENDOR[id] != null && VENDOR[id] < best.cost) best = { cost: VENDOR[id], how: "vendor" };
+    const c = craftCost(id, new Set([id]));
+    if (c && c.cost < best.cost) best = { cost: c.cost, how: "craft", sheet: c.sheet };
+    return best;
   }
 
-  return { unit, tradeItem };
+  return { unit, tradeItem, craftCost };
 }
 
 // ---------- rows: one per provisioner tab ----------
@@ -239,16 +246,18 @@ const perTokenSort = (a, b) => (isFinite(a.perToken) ? a.perToken : 1e18) - (isF
 function shopping(picks, resolver) {
   const buy = new Map(), crafts = new Map();
   let notes = 0;
-  const expand = (id, qty, top) => {
+  const expand = (id, qty, top, path = new Set()) => {
     if (id === NOTE) { notes += qty; return; }
     const u = top ? resolver.tradeItem(id) : resolver.unit(id);
-    const r = recipeOf(id);
-    if (u.how === "craft" && r) {
+    const r = u.how === "craft" && !path.has(id) ? recipeOf(id) : null;
+    if (r) {
       const n = Math.ceil(qty / r[0] - 1e-9);
       crafts.set(id, (crafts.get(id) || 0) + n);
-      for (const [ing, count] of r[1]) expand(ing, n * count, false);
+      const next = new Set(path).add(id);
+      for (const [ing, count] of r[1]) expand(ing, n * count, false, next);
     } else {
-      const line = buy.get(id) || { qty: 0, how: u.how, unit: u.cost };
+      const how = u.how === "craft" ? "tp" : u.how;
+      const line = buy.get(id) || { qty: 0, how, unit: u.how === "craft" ? tpPrice(id) : u.cost };
       line.qty += qty;
       buy.set(id, line);
     }
@@ -538,7 +547,7 @@ function init() {
   const regions = [...new Set(PV_VENDORS.map((v) => v.region))];
   $("region").innerHTML += regions.map((r) => `<option>${esc(r)}</option>`).join("");
 
-  const fields = ["buyMode", "source", "region", "tokens", "useStorage", "noteValue"];
+  const fields = ["buyMode", "source", "intermediates", "region", "tokens", "useStorage", "noteValue"];
   const prefs = load("pv.prefs", {});
   for (const id of fields) {
     if (prefs[id] == null) continue;

@@ -54,7 +54,9 @@ Build and gear templates per profession, stored in your browser:
   shared slots, other characters and the legendary armory, with spare runes/sigils counted, and its build tabs are compared with the template
 - share codes (`GW2BT1:…`) for single templates, and JSON export/import of all of them
 - role tags (power/condi DPS, heal, quickness, alacrity, …) and a compact card per template with weapon and utility skill bars, pets/legends and relic
-- Snow Crows import via a bookmarklet (their site blocks cross-site reads): build code, gear, stats, runes, sigils, relic, infusions and food
+- profession tiles and filters by type, boon, armor class, weapon and relic (icon tiles with a count in the corner, like buff stacks); Spear and Focus have no proficiency icon in the API, so `img/` holds matching ones
+- cards tinted per profession with an ink-wash brush stroke behind them; each profession has its own variant in `img/ink/` (regenerate with `node tools/make-ink-washes.mjs`), and a sort by class (tab order or A–Z / Z–A), then boon, then role
+- Snow Crows import via a bookmarklet (their site blocks cross-site reads): build code, gear, stats, runes, sigils, relic, infusions and food. The bookmarklet link and how-to only show when the page runs locally (localhost); pasted `SC1:` codes work everywhere
 - A character per profession: every template is checked against it, and the card shows a readiness badge (hover for the slot list)
 
 45 Snow Crows raid builds ship as defaults (`tools/default-templates.json`, an *Export all* file): new visitors start with them, and *Add default builds* adds missing ones later. Defaults nobody has edited pick up fixes to the bundled copies.

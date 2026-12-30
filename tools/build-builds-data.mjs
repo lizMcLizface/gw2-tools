@@ -73,6 +73,10 @@ for (let i = 0; i < traitIds.length; i += 200) {
   }
 }
 
+// No proficiency trait exists for these land weapons: img/ holds icons drawn in the same style.
+weaponIcons.Focus = { id: 0, icon: "img/weapon-focus.png" };
+weaponIcons.Spear = { id: 0, icon: "img/weapon-spear.png" };
+
 const stats = await getJSON("/itemstats?ids=all");
 const statNames = [...new Set(stats.filter((s) => s.name && s.attributes?.length >= 3).map((s) => s.name))].sort();
 

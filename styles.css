@@ -173,11 +173,17 @@ input.bad { border-color: var(--bad); }
 .bt-actions .small { margin-left: 0; }
 .filebtn { display: inline-block; border: 1px solid var(--border); border-radius: 5px; padding: 4px 10px; font-size: .85rem; cursor: pointer; font-weight: 600; }
 button.danger { color: var(--bad); border-color: #5a3434; }
-.prof-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
-.prof-tab { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 4px 10px; display: inline-flex; align-items: center; gap: 5px; font-weight: 500; }
-.prof-tab img { width: 18px; height: 18px; }
-.prof-tab.on { color: var(--accent); border-color: var(--accent); background: rgba(201,165,90,.08); }
-.prof-tab .cnt { color: var(--muted); font-size: .78rem; }
+.prof-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+.prof-tile { position: relative; width: 74px; padding: 6px 4px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px; background: transparent; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); font-weight: 500; }
+.prof-tile img { width: 40px; height: 40px; transition: opacity .12s, filter .12s; }
+.prof-tabs.has-sel .prof-tile:not(.on) img { opacity: .55; filter: grayscale(.6); }
+.prof-tile .pt-all { width: 40px; height: 40px; display: grid; place-items: center; font-size: 1rem; font-weight: 700; color: var(--text); opacity: .7; }
+.prof-tile .pt-name { font-size: .72rem; line-height: 1.1; }
+.prof-tile .stk { right: 15px; top: 36px; bottom: auto; font-size: .8rem; }
+.prof-tile:hover img, .prof-tile.on img { opacity: 1; filter: none; }
+.prof-tile.on { color: var(--accent); border-color: var(--accent); background: rgba(201,165,90,.1); }
+.prof-tile.on .pt-all { color: var(--accent); opacity: 1; }
+.prof-tile.zero { opacity: .45; }
 .tpl-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
 .tpl { display: flex; gap: 10px; align-items: center; text-align: left; background: #181b20; color: var(--text); border: 1px solid var(--border); padding: 8px 10px; font-weight: 400; }
 .tpl img { width: 28px; height: 28px; }
@@ -255,11 +261,23 @@ button.role.on { opacity: 1; background: color-mix(in srgb, var(--c) 18%, transp
 .tip p { margin: 6px 0 0; color: var(--text); }
 .tip ul { margin: 6px 0 0; padding-left: 16px; }
 .tip li { margin: 2px 0; }
-.role-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -2px 0 12px; }
-.role-filter .rf-label { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; margin-left: 6px; }
-.role-filter .rf-label:first-child { margin-left: 0; }
-.role-filter .rf-clear { margin-left: 4px; }
+.role-filter { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 18px; margin: -2px 0 14px; }
+.role-filter .fgroup { display: flex; flex-direction: column; gap: 4px; }
+.role-filter .fgroup-items { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; min-height: 34px; }
+.role-filter .rf-label { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; }
+.role-filter .rf-clear { align-self: flex-end; margin-bottom: 4px; }
 .role-filter button.role .cnt { font-weight: 400; opacity: .8; font-size: .75rem; }
+/* Icon tiles with a stack count in the corner, like buffs in game */
+.ftile { position: relative; width: 34px; height: 34px; padding: 0; border: 1px solid transparent; border-radius: 4px; background: #15171a; cursor: pointer; }
+.ftile img { width: 32px; height: 32px; display: block; border-radius: 3px; transition: opacity .12s, filter .12s; }
+.fgroup.has-sel .ftile:not(.on) img { opacity: .45; filter: grayscale(.7); }
+.ftile .ft-text { display: grid; place-items: center; width: 32px; height: 32px; color: var(--muted); font-weight: 700; }
+.ftile:hover img { opacity: .9; filter: none; }
+.ftile.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 8px rgba(201,165,90,.45); }
+.ftile.on img { opacity: 1; filter: none; }
+.ftile.zero:not(.on) { opacity: .3; }
+.stk { position: absolute; right: 1px; bottom: -1px; font-size: .72rem; font-weight: 700; line-height: 1; color: #fff; pointer-events: none;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 0 3px #000; }
 .role-none { --c: #9a958a; }
 .main-chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px 14px; margin-top: 8px; }
 .main-char { display: grid; grid-template-columns: 20px 92px 1fr; align-items: center; gap: 6px; font-size: .88rem; }
@@ -297,3 +315,45 @@ button.role.on { opacity: 1; background: color-mix(in srgb, var(--c) 18%, transp
 .tip .rd-note { flex-basis: 100%; font-size: .72rem; color: var(--muted); font-style: italic; }
 .tip .rd-ok { color: var(--good); }
 .tip:has(.rd-sec) { width: 330px; max-width: 330px; }
+.role-filter .role-armor { --c: #b9a77a; }
+
+/* ---------- Build cards: inked, tinted per profession ---------- */
+:root { --pc: var(--accent); --ink: url("img/ink/Guardian.svg"); }
+/* Each profession gets its own ink-wash variant (tools/make-ink-washes.mjs) */
+.prof-Guardian { --ink: url("img/ink/Guardian.svg"); } .prof-Warrior { --ink: url("img/ink/Warrior.svg"); } .prof-Revenant { --ink: url("img/ink/Revenant.svg"); }
+.prof-Ranger { --ink: url("img/ink/Ranger.svg"); } .prof-Thief { --ink: url("img/ink/Thief.svg"); } .prof-Engineer { --ink: url("img/ink/Engineer.svg"); }
+.prof-Elementalist { --ink: url("img/ink/Elementalist.svg"); } .prof-Mesmer { --ink: url("img/ink/Mesmer.svg"); } .prof-Necromancer { --ink: url("img/ink/Necromancer.svg"); }
+.prof-Guardian { --pc: #72c1d9; } .prof-Warrior { --pc: #ffd166; } .prof-Revenant { --pc: #d16e5a; }
+.prof-Ranger { --pc: #8cdc82; } .prof-Thief { --pc: #c08f95; } .prof-Engineer { --pc: #d09c59; }
+.prof-Elementalist { --pc: #f68a87; } .prof-Mesmer { --pc: #b679d5; } .prof-Necromancer { --pc: #52a76f; }
+.tpl.ink { position: relative; isolation: isolate; overflow: hidden; align-items: flex-start;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 90px 70px at 34px 34px, color-mix(in srgb, var(--pc) 26%, transparent), transparent 75%),
+    linear-gradient(180deg, #1b1d21, #15171a);
+  border: 1px solid color-mix(in srgb, var(--pc) 22%, #2a2d33);
+  border-radius: 3px 10px 4px 9px / 9px 4px 10px 3px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.35); }
+.tpl.ink::before { content: ""; position: absolute; inset: -6px -10px -6px -16px; z-index: -1; pointer-events: none;
+  background: var(--pc); opacity: .17;
+  -webkit-mask: var(--ink) 0 0 / 100% 100% no-repeat; mask: var(--ink) 0 0 / 100% 100% no-repeat;
+  transition: opacity .15s; }
+.tpl.ink::after { content: ""; position: absolute; left: 0; top: 10%; bottom: 10%; width: 3px; border-radius: 2px;
+  background: linear-gradient(180deg, transparent, var(--pc) 20%, var(--pc) 80%, transparent); opacity: .55; }
+.tpl.ink:hover { border-color: color-mix(in srgb, var(--pc) 55%, #2a2d33); }
+.tpl.ink:hover::before { opacity: .24; }
+.tpl.ink.on { border-color: var(--pc); box-shadow: inset 0 0 0 1px rgba(0,0,0,.35), 0 0 0 1px color-mix(in srgb, var(--pc) 40%, transparent), 0 0 14px color-mix(in srgb, var(--pc) 22%, transparent); }
+.tpl.ink.on::before { opacity: .3; }
+.tpl.ink.on::after { opacity: 1; }
+.tpl.ink .tpl-icon { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--pc) 55%, transparent)) drop-shadow(0 1px 1px #000); }
+.tpl.ink .tpl-title strong { color: color-mix(in srgb, var(--pc) 22%, #f1ece0); letter-spacing: .01em; text-shadow: 0 1px 2px #000; }
+.tpl.ink .tpl-body { flex: 1; }
+.tpl-ready { flex: none; margin-left: auto; align-self: flex-start; padding-left: 8px; }
+/* Profession tiles share the tint */
+.prof-tile:not(.prof-All).on { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 12%, transparent); color: var(--pc); }
+.prof-tile:not(.prof-All) img { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--pc) 35%, transparent)); }
+.prof-tile.prof-All { justify-content: center; }
+.prof-tile.prof-All .stk { top: auto; bottom: 6px; right: 8px; }
+.sort-row { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin: -6px 0 8px; }
+.sort-row label { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; }
+.sort-row select { font-size: .85rem; padding: 3px 8px; }

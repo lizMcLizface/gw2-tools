@@ -61,6 +61,10 @@ function migrateMainChars() {
 }
 // First visit: start with the default templates.
 // Default templates you haven't edited since they were added follow fixes to the bundled defaults.
+function normFilter(f) {
+  const arr = (v) => (Array.isArray(v) ? v : v ? [v] : []);
+  return { type: arr(f.type), boon: arr(f.boon), armor: arr(f.armor), weapon: arr(f.weapon), relic: arr(f.relic) };
+}
 function syncDefaults(list) {
   const byId = new Map(DEFAULTS.map((d) => [d.id, d]));
   let changed = false;
@@ -86,7 +90,8 @@ const state = {
   templates: syncDefaults(load("builds.templates", null) ?? seedDefaults()),
   selected: load("builds.selected", null),
   filter: load("builds.filter", "All"),
-  roleFilter: { type: [], boon: [], ...load("builds.roleFilter", {}) },
+  roleFilter: normFilter(load("builds.roleFilter", {})),
+  sort: load("builds.sort", "class"),
   mainChars: load("builds.mainChars", null) ?? migrateMainChars(),
   account: null, readiness: {}, skins: {},
   apiKey: load("apiKey", ""),
@@ -292,55 +297,123 @@ function fromShareCode(text) {
 }
 
 // ---------- rendering: list ----------
-// Type / boon filter: any selected chip within a group matches, all groups must match.
+// Filters: any selected entry within a group matches, all groups must match. Each entry shows how many
+// templates it would add given the other groups, like a buff's stack count in game.
 const TYPE_KEYS = ["power", "condi", "hybrid", "heal", "tank", "support"];
 const BOON_KEYS = ["quick", "alac", "none"];
-function roleMatch(t) {
+const BOON_ICONS = {
+  quick: "https://render.guildwars2.com/file/D4AB6401A6D6917C3D4F230764452BCCE1035B0D/1012835.png",
+  alac: "https://render.guildwars2.com/file/4FDAC2113B500104121753EF7E026E45C141E94D/1938787.png",
+};
+const ARMOR_KEYS = ["Heavy", "Medium", "Light"];
+const ARMOR_OF = { Guardian: "Heavy", Warrior: "Heavy", Revenant: "Heavy", Ranger: "Medium", Thief: "Medium", Engineer: "Medium", Elementalist: "Light", Mesmer: "Light", Necromancer: "Light" };
+// Land weapons in the game's order: one-handed, off-hand only, two-handed.
+const LAND_WEAPONS = ["Axe", "Dagger", "Mace", "Pistol", "Scepter", "Sword", "Focus", "Shield", "Torch", "Warhorn", "Greatsword", "Hammer", "Longbow", "Rifle", "Shortbow", "Spear", "Staff"];
+const WEAPON_SLOT_KEYS = ["WeaponA1", "WeaponA2", "WeaponB1", "WeaponB2"];
+const tplWeapons = (t) => [...new Set(WEAPON_SLOT_KEYS.map((k) => t.gear?.[k]?.type).filter(Boolean))];
+const tplRelic = (t) => familyOf(t.gear?.Relic?.name || "");
+const tplBoons = (t) => { const b = (t.roles || []).filter((k) => k === "quick" || k === "alac"); return b.length ? b : ["none"]; };
+const FILTER_VALUES = {
+  type: (t) => t.roles || [],
+  boon: tplBoons,
+  armor: (t) => [ARMOR_OF[t.profession]],
+  weapon: tplWeapons,
+  relic: (t) => (tplRelic(t) ? [tplRelic(t)] : []),
+};
+const anyFilter = (f) => Object.keys(FILTER_VALUES).some((g) => f[g].length);
+function roleMatch(t, skip) {
   const f = state.roleFilter;
-  const roles = t.roles || [];
-  if (f.type.length && !f.type.some((k) => roles.includes(k))) return false;
-  if (f.boon.length) {
-    const boons = roles.filter((k) => k === "quick" || k === "alac");
-    if (!f.boon.some((k) => (k === "none" ? !boons.length : boons.includes(k)))) return false;
+  for (const [g, valuesOf] of Object.entries(FILTER_VALUES)) {
+    if (g === skip || !f[g].length) continue;
+    const vals = valuesOf(t);
+    if (!f[g].some((k) => vals.includes(k))) return false;
   }
   return true;
 }
+const inTab = (t) => state.filter === "All" || t.profession === state.filter;
+// How many templates each value of a group matches, given every other filter (armor ignores the tab).
+function filterCounts(group) {
+  const n = {};
+  for (const t of state.templates) {
+    if ((group !== "armor" && !inTab(t)) || !roleMatch(t, group)) continue;
+    for (const v of FILTER_VALUES[group](t)) n[v] = (n[v] || 0) + 1;
+  }
+  return n;
+}
+const stack = (n) => `<span class="stk">${n}</span>`;
+function filterTile(group, key, n, iconUrl, tip, fallback = "") {
+  const on = state.roleFilter[group].includes(key);
+  const img = iconUrl ? `<img src="${esc(iconUrl)}" alt="">` : `<span class="ft-text">${esc(fallback)}</span>`;
+  return `<button type="button" class="ftile${on ? " on" : ""}${n ? "" : " zero"}" data-group="${group}" data-key="${esc(key)}" aria-pressed="${on}" aria-label="${esc(tip.name)}" ${tipAttr(tip)}>${img}${stack(n)}</button>`;
+}
 function renderRoleFilter() {
   const f = state.roleFilter;
-  const pool = state.templates.filter((t) => state.filter === "All" || t.profession === state.filter);
-  const count = (group, k) => pool.filter((t) => {
-    const roles = t.roles || [];
-    if (group === "boon" && k === "none") return !roles.some((r) => r === "quick" || r === "alac");
-    return roles.includes(k);
-  }).length;
-  const chip = (group, k, label) => {
-    const on = f[group].includes(k);
-    return `<button type="button" class="role role-${k}${on ? " on" : ""}" data-group="${group}" data-key="${k}" aria-pressed="${on}">${label} <span class="cnt">${count(group, k)}</span></button>`;
-  };
   const label = (k) => ROLES.find((r) => r.key === k)?.label;
-  const any = f.type.length || f.boon.length;
+  const types = filterCounts("type"), armor = filterCounts("armor");
+  const chip = (group, k, text, n) => {
+    const on = f[group].includes(k);
+    return `<button type="button" class="role role-${group === "armor" ? "armor" : k}${on ? " on" : ""}" data-group="${group}" data-key="${k}" aria-pressed="${on}">${text} <span class="cnt">${n || 0}</span></button>`;
+  };
+  const boons = filterCounts("boon");
+  const boonTiles = BOON_KEYS.map((k) => filterTile("boon", k, boons[k] || 0, BOON_ICONS[k],
+    { t: "filter", icon: BOON_ICONS[k], name: k === "none" ? "No boon" : label(k), sub: "Boon" }, "—")).join("");
+  const weapons = filterCounts("weapon");
+  const weaponTiles = LAND_WEAPONS.map((w) => filterTile("weapon", w, weapons[w] || 0, D.weaponIcons?.[w],
+    { t: "filter", icon: D.weaponIcons?.[w], name: w, sub: "Weapon" }, w.slice(0, 2))).join("");
+  const relics = filterCounts("relic");
+  const relicNames = [...new Set([...Object.keys(relics), ...f.relic])].sort();
+  const relicTiles = relicNames.map((r) => {
+    const d = D.relics.find((x) => x.name.toLowerCase() === r.toLowerCase());
+    return filterTile("relic", r, relics[r] || 0, d?.icon, { t: "relic", name: r }, "R");
+  }).join("");
+  const group = (name, inner, cls = "", g = "") => `<div class="fgroup ${cls}${g && f[g].length ? " has-sel" : ""}"><span class="rf-label">${name}</span><div class="fgroup-items">${inner}</div></div>`;
   $("roleFilter").innerHTML =
-    `<span class="rf-label">Type</span>${TYPE_KEYS.map((k) => chip("type", k, label(k))).join("")}` +
-    `<span class="rf-label">Boon</span>${BOON_KEYS.map((k) => chip("boon", k, k === "none" ? "No boon" : label(k))).join("")}` +
-    (any ? `<button type="button" class="secondary small rf-clear" data-clear="1">Clear</button>` : "");
+    group("Type", TYPE_KEYS.map((k) => chip("type", k, label(k), types[k])).join("")) +
+    group("Boon", boonTiles, "", "boon") +
+    group("Armor", ARMOR_KEYS.map((k) => chip("armor", k, k, armor[k])).join("")) +
+    group("Weapon", weaponTiles, "fg-wide", "weapon") +
+    (relicTiles ? group("Relic", relicTiles, "fg-wide", "relic") : "") +
+    (anyFilter(f) ? `<button type="button" class="secondary small rf-clear" data-clear="1">Clear filters</button>` : "");
 }
 function renderTabs() {
   const counts = {};
   for (const t of state.templates) if (roleMatch(t)) counts[t.profession] = (counts[t.profession] || 0) + 1;
   const tabs = ["All", ...PROFESSIONS];
+  $("profTabs").classList.toggle("has-sel", state.filter !== "All");
   $("profTabs").innerHTML = tabs.map((p) => {
-    const icon = p !== "All" && state.professions?.[p]?.icon ? `<img src="${esc(state.professions[p].icon)}" alt="">` : "";
-    const n = p === "All" ? state.templates.filter(roleMatch).length : counts[p] || 0;
-    return `<button type="button" data-prof="${p}" class="prof-tab${state.filter === p ? " on" : ""}">${icon}${p} <span class="cnt">${n}</span></button>`;
+    const pr = state.professions?.[p];
+    const src = pr?.icon_big || pr?.icon;
+    const n = p === "All" ? state.templates.filter((t) => roleMatch(t)).length : counts[p] || 0;
+    const img = p === "All" ? `<span class="pt-all">All</span>` : src ? `<img src="${esc(src)}" alt="">` : `<span class="pt-all">${esc(p.slice(0, 3))}</span>`;
+    return `<button type="button" data-prof="${p}" class="prof-tile prof-${p}${state.filter === p ? " on" : ""}${n ? "" : " zero"}" title="${esc(p)}">${img}${stack(n)}${p === "All" ? "" : `<span class="pt-name">${esc(p)}</span>`}</button>`;
   }).join("");
+}
+// Sorting: class (tab order, or A–Z / Z–A), then boon (quickness, alacrity, none),
+// then role (power, condi, heal, tank, support, hybrid), then name.
+const SORTS = { class: "Class · boon · role", az: "Class A–Z", za: "Class Z–A" };
+const BOON_ORDER = ["quick", "alac"];
+const ROLE_ORDER = ["power", "condi", "heal", "tank", "support", "hybrid"];
+const rankIn = (order, roles) => Math.min(...(roles || []).map((r) => order.indexOf(r)).filter((i) => i >= 0), order.length);
+function templateOrder(mode) {
+  const cls = mode === "az" ? (a, b) => a.profession.localeCompare(b.profession)
+    : mode === "za" ? (a, b) => b.profession.localeCompare(a.profession)
+    : (a, b) => PROFESSIONS.indexOf(a.profession) - PROFESSIONS.indexOf(b.profession);
+  return (a, b) => cls(a, b)
+    || rankIn(BOON_ORDER, a.roles) - rankIn(BOON_ORDER, b.roles)
+    || rankIn(ROLE_ORDER, a.roles) - rankIn(ROLE_ORDER, b.roles)
+    || a.name.localeCompare(b.name);
+}
+function renderSort() {
+  $("sortSel").innerHTML = Object.entries(SORTS).map(([k, v]) => `<option value="${k}"${k === state.sort ? " selected" : ""}>${v}</option>`).join("");
 }
 function renderList() {
   renderTabs();
+  renderSort();
   renderRoleFilter();
   const list = state.templates
     .filter((t) => (state.filter === "All" || t.profession === state.filter) && roleMatch(t))
-    .sort((a, b) => a.profession.localeCompare(b.profession) || a.name.localeCompare(b.name));
-  if (!list.length && (state.roleFilter.type.length || state.roleFilter.boon.length)) {
+    .sort(templateOrder(state.sort));
+  if (!list.length && anyFilter(state.roleFilter)) {
     $("tplList").innerHTML = `<p class="note">No templates match these filters.</p>`;
     return;
   }
@@ -481,9 +554,11 @@ function cardHtml(t) {
   } else {
     bars = `<div class="bars note">Loading skills…</div>`;
   }
-  return `<button type="button" class="tpl${t.id === state.selected ? " on" : ""}" data-id="${t.id}">
+  const ready = readinessBadge(t);
+  return `<button type="button" class="tpl ink prof-${prof}${t.id === state.selected ? " on" : ""}" data-id="${t.id}">
     ${big ? `<img class="tpl-icon" src="${esc(big)}" ${tipAttr({ t: "spec", id: t.id })} alt="">` : ""}
-    <span class="tpl-body"><span class="tpl-title"><strong>${esc(t.name)}</strong>${roleBadges(t)}${readinessBadge(t)}</span><span class="from">${esc(specLine)}</span>${bars}</span>
+    <span class="tpl-body"><span class="tpl-title"><strong>${esc(t.name)}</strong>${roleBadges(t)}</span><span class="from">${esc(specLine)}</span>${bars}</span>
+    ${ready ? `<span class="tpl-ready">${ready}</span>` : ""}
   </button>`;
 }
 
@@ -514,6 +589,7 @@ function tipHtml(d) {
     const l = state.legends?.[d.code];
     return l ? head(l.skill?.icon, legendName(l), "Legend") + body(l.skill?.description) : "";
   }
+  if (d.t === "filter") return head(d.icon, d.name, d.sub);
   if (d.t === "relic") {
     const r = D.relics.find((x) => x.name.toLowerCase() === norm(d.name));
     return head(r?.icon, d.name, "Relic") + body(SNAP?.relics?.[r?.name || d.name]);
@@ -1377,13 +1453,16 @@ async function copy(text, what) {
   const box = s.querySelector("input");
   box.focus(); box.select();
 }
+// The Snow Crows bookmarklet and its how-to only show when the page runs locally; SC1 codes and
+// #import= links still work everywhere.
+const SC_IMPORT = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\]|.+\.localhost)$/.test(location.hostname);
 const looksLikeCode = (text) => /^\s*(\[&[A-Za-z0-9+/=]+\]|(GW2BT1|SC1):[A-Za-z0-9+/=%]+)\s*$/.test(text);
 async function importText(text) {
   text = text.trim();
   if (!text) return;
   try {
     if (/^https?:\/\/(www\.)?snowcrows\.com\//i.test(text)) {
-      throw new Error("Snow Crows doesn't let other sites read its pages. Use the Snow Crows bookmarklet (under “Import from Snow Crows”) on that build page.");
+      throw new Error(SC_IMPORT ? "Snow Crows doesn't let other sites read its pages. Use the Snow Crows bookmarklet (under “Import from Snow Crows”) on that build page." : "Snow Crows pages can't be read from here. Paste a build chat code ([&DQ…]) instead.");
     }
     if (/^SC1:/.test(text)) {
       setStatus("Importing from Snow Crows…");
@@ -1499,13 +1578,23 @@ function wire() {
     const b = e.target.closest("button");
     if (!b) return;
     const f = state.roleFilter;
-    if (b.dataset.clear) { f.type = []; f.boon = []; }
+    if (b.dataset.clear) Object.assign(f, normFilter({}));
     else {
       const list = f[b.dataset.group];
       const i = list.indexOf(b.dataset.key);
       i >= 0 ? list.splice(i, 1) : list.push(b.dataset.key);
     }
+    // An armor class that leaves out the open profession tab would show nothing: go to All.
+    if (f.armor.length && state.filter !== "All" && !f.armor.includes(ARMOR_OF[state.filter])) {
+      state.filter = "All";
+      save("builds.filter", state.filter);
+    }
     save("builds.roleFilter", f);
+    renderList();
+  });
+  $("sortSel").addEventListener("change", (e) => {
+    state.sort = SORTS[e.target.value] ? e.target.value : "class";
+    save("builds.sort", state.sort);
     renderList();
   });
   $("tplList").addEventListener("click", (e) => {
@@ -1780,8 +1869,9 @@ async function init() {
   }
   renderList();
   await renderEditor();
-  $("scBookmarklet").href = bookmarkletSource(location.origin + location.pathname);
-  $("scBookmarklet").addEventListener("click", (e) => { e.preventDefault(); setStatus("Drag the link to your bookmarks bar, then click it on a Snow Crows build page."); });
+  if (!SC_IMPORT) $("scImportBox").remove();
+  else $("scBookmarklet").href = bookmarkletSource(location.origin + location.pathname);
+  $("scBookmarklet")?.addEventListener("click", (e) => { e.preventDefault(); setStatus("Drag the link to your bookmarks bar, then click it on a Snow Crows build page."); });
   window.addEventListener("hashchange", importFromHash);
   await importFromHash();
   loadCharacters();

@@ -29,7 +29,7 @@
         <input id="importText" type="text" placeholder="Paste a build code [&amp;DQ…] or share code GW2BT1:… (or just press Ctrl+V anywhere on the page)" spellcheck="false" autocomplete="off">
         <button id="importBtn" type="button" class="secondary">Import</button>
       </div>
-      <details class="sc-help">
+      <details class="sc-help" id="scImportBox">
         <summary>Import from Snow Crows</summary>
         <p class="note">Snow Crows doesn't let other sites read its pages, so a bookmarklet does it. Drag this link to your bookmarks bar:
           <a id="scBookmarklet" class="bookmarklet" href="#">GW2 → Build templates</a>.
@@ -43,6 +43,7 @@
       </details>
       <div id="profTabs" class="prof-tabs"></div>
       <div id="roleFilter" class="role-filter"></div>
+      <div class="sort-row"><label for="sortSel">Sort</label><select id="sortSel"></select></div>
       <div id="tplList" class="tpl-list"></div>
       <span id="status" class="status"></span>
     </section>

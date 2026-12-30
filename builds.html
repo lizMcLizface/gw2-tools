@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build Templates</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav class="nav"><a href="index.html">All tools</a><a href="shards.html">Spirit shards</a><a href="research.html">Research notes</a><a href="provisioner.html">Provisioner tokens</a><a href="clover.html">Mystic clovers</a><a href="builds.html" aria-current="page">Build templates</a></nav>
+    <h1>Build Templates</h1>
+    <p class="sub">Keep builds and gear setups per profession, decode and make build chat codes, and check whether a character owns the gear to wear them</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="table-head">
+        <h2>Templates</h2>
+        <span class="recipe">Stored in this browser. Pick a profession, then a template to edit it.</span>
+        <span class="bt-actions">
+          <button id="newTpl" type="button" class="small">New template</button>
+          <button id="addDefaults" type="button" class="secondary small" title="Adds the bundled Snow Crows raid builds you don't have yet">Add default builds</button>
+          <button id="exportAll" type="button" class="secondary small">Export all</button>
+          <label class="secondary small filebtn">Import file<input id="importFile" type="file" accept=".json,application/json" hidden></label>
+        </span>
+      </div>
+      <div class="field inline import-row">
+        <input id="importText" type="text" placeholder="Paste a build code [&amp;DQ…] or share code GW2BT1:… (or just press Ctrl+V anywhere on the page)" spellcheck="false" autocomplete="off">
+        <button id="importBtn" type="button" class="secondary">Import</button>
+      </div>
+      <details class="sc-help">
+        <summary>Import from Snow Crows</summary>
+        <p class="note">Snow Crows doesn't let other sites read its pages, so a bookmarklet does it. Drag this link to your bookmarks bar:
+          <a id="scBookmarklet" class="bookmarklet" href="#">GW2 → Build templates</a>.
+          Then open any build on snowcrows.com and click the bookmark: it opens this page and imports the build code, gear, stats, runes, sigils and relic.
+          (It also copies an <code>SC1:…</code> code, which you can paste here instead.)</p>
+      </details>
+      <details class="sc-help" id="mainCharsBox">
+        <summary>Characters per profession</summary>
+        <p class="note">Each template is checked against the character you pick for its profession; the result shows on the card. Hover it for details.</p>
+        <div id="mainChars"></div>
+      </details>
+      <div id="profTabs" class="prof-tabs"></div>
+      <div id="roleFilter" class="role-filter"></div>
+      <div id="tplList" class="tpl-list"></div>
+      <span id="status" class="status"></span>
+    </section>
+
+    <div id="editor" hidden>
+      <section class="panel">
+        <div class="controls">
+          <div class="field grow">
+            <label for="tplName">Name</label>
+            <input id="tplName" type="text" placeholder="e.g. Power Daredevil raid">
+          </div>
+          <div class="field">
+            <label for="tplProf">Profession</label>
+            <select id="tplProf"></select>
+          </div>
+          <div class="field actions">
+            <button id="shareTpl" type="button" class="secondary">Copy share code</button>
+            <button id="dupTpl" type="button" class="secondary">Duplicate</button>
+            <button id="delTpl" type="button" class="secondary danger">Delete</button>
+          </div>
+        </div>
+        <div class="field role-field">
+          <label>Role</label>
+          <div id="tplRoles" class="roles"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="table-head">
+          <h2>Build</h2>
+          <span class="recipe">Paste an in-game build chat code to decode it, or pick specializations, traits and skills to make one.</span>
+        </div>
+        <div class="field inline">
+          <input id="chatCode" type="text" placeholder="[&amp;DQ...]" spellcheck="false" autocomplete="off">
+          <button id="decodeCode" type="button">Decode</button>
+          <button id="copyCode" type="button" class="secondary">Copy code</button>
+        </div>
+        <div id="codeMsg" class="note"></div>
+        <div id="buildView"></div>
+      </section>
+
+      <section class="panel">
+        <div class="table-head">
+          <h2>Gear</h2>
+          <span class="recipe">Leave a field empty to skip it in the check. Weapons can need an elite specialization (shown in brackets).</span>
+        </div>
+        <div class="controls compact">
+          <div class="field">
+            <label for="fillStat">Set all stats to</label>
+            <span class="field inline tight"><input id="fillStat" type="text" list="statList" placeholder="Berserker's"><button id="fillStatBtn" type="button" class="secondary small">Apply</button></span>
+          </div>
+          <div class="field">
+            <label for="fillRune">Set all runes to</label>
+            <span class="field inline tight"><input id="fillRune" type="text" list="runeList" placeholder="Rune of the Scholar"><button id="fillRuneBtn" type="button" class="secondary small">Apply</button></span>
+          </div>
+          <div class="field check">
+            <label><input id="showAquatic" type="checkbox"> Underwater gear</label>
+          </div>
+        </div>
+        <div class="scroll"><table id="gear" class="gear"></table></div>
+        <div class="field" style="margin-top:10px">
+          <label for="tplNotes">Notes (infusions, food, rotation…)</label>
+          <textarea id="tplNotes" rows="3"></textarea>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="table-head">
+          <h2>Check a character</h2>
+          <span class="recipe">Looks through the character's equipment tabs and bags, your bank, shared slots, other characters and the legendary armory.</span>
+        </div>
+        <div class="controls compact">
+          <div class="field">
+            <label for="charSel">Character</label>
+            <select id="charSel"></select>
+          </div>
+          <div class="field actions">
+            <button id="runCheck" type="button">Check gear</button>
+            <span id="checkStatus" class="status"></span>
+          </div>
+        </div>
+        <div id="checkOut"></div>
+      </section>
+    </div>
+
+    <details class="panel" id="accountPanel">
+      <summary>Account (API key)</summary>
+      <p class="note">Shared with the other pages. The gear check needs a key with <code>account</code>, <code>characters</code>, <code>inventories</code> and
+        <code>builds</code>. Stored only in this browser.</p>
+      <div class="field inline">
+        <input id="apiKey" type="password" placeholder="Paste API key" autocomplete="off" spellcheck="false">
+        <button id="saveKey" type="button">Save</button>
+        <button id="clearKey" type="button" class="secondary">Clear</button>
+      </div>
+      <div id="accountInfo" class="note"></div>
+    </details>
+
+    <datalist id="statList"></datalist>
+    <datalist id="runeList"></datalist>
+    <datalist id="sigilList"></datalist>
+    <datalist id="relicList"></datalist>
+  </main>
+
+  <footer>
+    Build codes are the in-game build template chat links (<code>[&amp;DQ…]</code>); paste them into the Build Template panel in game. Gear setups are
+    stored only here, since the game has no chat code for equipment. Data from <code>api.guildwars2.com</code>. Not affiliated with ArenaNet.
+  </footer>
+
+  <script src="builds-data.js"></script>
+  <script src="builds-defaults.js"></script>
+  <script src="builds.js"></script>
+</body>
+</html>

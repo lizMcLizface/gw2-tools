@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mystic Clover Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav class="nav"><a href="index.html">All tools</a><a href="shards.html">Spirit shards</a><a href="research.html">Research notes</a><a href="provisioner.html">Provisioner tokens</a><a href="clover.html" aria-current="page">Mystic clovers</a><a href="builds.html">Build templates</a></nav>
+    <h1>Mystic Clover Calculator</h1>
+    <p class="sub">What a forged clover really costs, and what the misses give back, with live Trading Post prices</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <div class="field">
+        <label for="buyMode">Buy coins and ectos via</label>
+        <select id="buyMode">
+          <option value="buy">Buy orders (cheaper, slow)</option>
+          <option value="sell">Instant buy (from listings)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sellMode">Sell side results via</label>
+        <select id="sellMode">
+          <option value="sell">Sell listings (higher, slow)</option>
+          <option value="buy">Instant sell (to buy orders)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="obsidian">Obsidian Shards from</label>
+        <select id="obsidian">
+          <option value="karma">Karma (2,100 each)</option>
+          <option value="laurel">Laurels (1 each)</option>
+          <option value="magic">Volatile Magic (100 + 96c each)</option>
+          <option value="aurillium">HoT mastery vendor (25 map currency + 1,050 karma)</option>
+        </select>
+      </div>
+      <div class="field check">
+        <label><input id="fees" type="checkbox" checked> Apply 15% TP fees on sales</label>
+      </div>
+      <div class="field actions">
+        <button id="refresh" type="button">Refresh prices</button>
+        <span id="status" class="status"></span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="table-head">
+        <h2>One Mystic Clover, on average</h2>
+        <span class="recipe" id="recipeLine"></span>
+      </div>
+      <div id="summary" class="cards"></div>
+    </section>
+
+    <section class="panel">
+      <div class="table-head">
+        <h2>Raw materials per clover</h2>
+        <span class="recipe">Returned = what failed forges hand back. You can put those straight back into the forge, so the net column is what you actually spend.</span>
+      </div>
+      <div class="scroll"><table id="inputs"></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="table-head">
+        <h2>Side results per clover</h2>
+        <span class="recipe">Everything a failed forge can give, sold on the Trading Post. Returned forge ingredients are listed above instead.</span>
+      </div>
+      <div class="scroll"><table id="outcomes"></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="table-head">
+        <h2>Plan</h2>
+        <span class="recipe">Materials to forge a number of clovers, reusing what misses give back. The 1-clover and 10-clover recipes cost the same on average; the 10× recipe just swings more.</span>
+        <button id="copyPlan" type="button" class="secondary small">Copy shopping list</button>
+      </div>
+      <div class="controls compact">
+        <div class="field">
+          <label for="target">Clovers wanted</label>
+          <input id="target" type="number" min="1" step="1" value="77">
+        </div>
+        <div class="field">
+          <label for="recipe">Recipe</label>
+          <select id="recipe">
+            <option value="1">1 clover (6 Philosopher's Stones)</option>
+            <option value="10">10 clovers (10 Mystic Crystals)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="confidence">Plan for</label>
+          <select id="confidence">
+            <option value="0.5">Average luck (50%)</option>
+            <option value="0.75">75% sure</option>
+            <option value="0.9">90% sure</option>
+            <option value="0.97">97% sure</option>
+          </select>
+        </div>
+        <div class="field check">
+          <label><input id="useStorage" type="checkbox" checked> Subtract what's in storage (needs API key)</label>
+        </div>
+      </div>
+      <div id="plan"></div>
+    </section>
+
+    <details class="panel">
+      <summary>Drop rates and settings</summary>
+      <p class="note">Default chances are the combined community drop research on the wiki (<em>Mystic Clover/Drop rate</em>, 1× and 10× tables,
+        <span id="sampleSize"></span> forges). Change the clover chance and the other results scale to fill the rest. Changes are saved in this browser.</p>
+      <div class="recipe-grid">
+        <fieldset>
+          <legend>Forge</legend>
+          <div class="row"><span>Clover chance (%)</span><input id="cloverPct" type="number" min="1" max="99" step="0.1"></div>
+          <div class="row"><span>Fine T6 per miss (2–4)</span><input id="fineQty" type="number" min="0" step="0.1"></div>
+          <div class="row"><span>Refined T6 per miss (1–3)</span><input id="refinedQty" type="number" min="0" step="0.1"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Account-bound values (copper)</legend>
+          <div class="row"><span>1 Spirit Shard</span><input id="shardValue" type="number" min="0" step="1" value="0"></div>
+          <div class="row"><span>1 Obsidian Shard</span><input id="obsidianValue" type="number" min="0" step="1" value="0"></div>
+        </fieldset>
+      </div>
+      <p class="note">Spirit shards and obsidian shards can't be sold, so they're counted at 0 gold unless you give them a value (for example what a shard earns
+        on the <a href="shards.html">Spirit Shards page</a>). They are always listed as their own line.</p>
+      <button id="resetRates" type="button" class="secondary">Reset to defaults</button>
+    </details>
+
+    <details class="panel" id="accountPanel">
+      <summary>Account (optional API key)</summary>
+      <p class="note">Shared with the other pages. A key with <code>account</code>, <code>wallet</code> and <code>inventories</code> shows your clovers and forge
+        materials and subtracts material storage and wallet from the plan. Stored only in this browser.</p>
+      <div class="field inline">
+        <input id="apiKey" type="password" placeholder="Paste API key" autocomplete="off" spellcheck="false">
+        <button id="saveKey" type="button">Save</button>
+        <button id="clearKey" type="button" class="secondary">Clear</button>
+      </div>
+      <div id="accountInfo" class="note"></div>
+    </details>
+  </main>
+
+  <footer>
+    Recipe: 1 Obsidian Shard, 1 Mystic Coin, 1 Glob of Ectoplasm and 6 Philosopher's Stones (or 10× everything with 10 Mystic Crystals) in the Mystic Forge.
+    Philosopher's Stones are 10 per spirit shard and Mystic Crystals 5 per 3 spirit shards from Miyani. A miss gives 2–4 of a T6 fine material, 1–3 of a
+    T6 refined material, 1 lodestone or Pile of Putrid Essence, 2 ectos, 5 Mystic Coins, 2 Obsidian Shards, 2 Mystic Crystals or a Hidden Treasure (×10 for the 10× recipe).
+    Prices from <code>api.guildwars2.com/v2/commerce/prices</code>. All figures are averages.
+  </footer>
+
+  <script src="clover.js"></script>
+</body>
+</html>

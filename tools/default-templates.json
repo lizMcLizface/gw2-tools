@@ -1,0 +1,4244 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "id": "mya1valw2xor",
+      "name": "Power Quickness Scrapper - Hammer",
+      "profession": "Engineer",
+      "code": "[&DQMGOyYfKy0qDyoPhgBfAQcBBwEmAY0B+RKJAQAAAAAAAAAAAAAAAAAAAAACMwBVAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Dragon's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Dragon's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of Bloodstone"
+        },
+        "WeaponA1": {
+          "type": "Hammer",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Impact"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/engineer/power-quickness-scrapper-hammer",
+      "updated": 1798630010996,
+      "roles": [
+        "power",
+        "quick"
+      ],
+      "skillHints": {
+        "0": 21659,
+        "2": 6020,
+        "4": 5812,
+        "6": 6161,
+        "8": 30800
+      }
+    },
+    {
+      "id": "mya2s27rghvz",
+      "name": "Heal Quickness Scrapper - Mace & Shield",
+      "profession": "Engineer",
+      "code": "[&DQMvOR0fKymEAAAAlQEAACcTAAAAAAAA+RIAAAAAAAAAAAAAAAAAAAAAAAACNQBXAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Giver's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Coat": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Gloves": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Leggings": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Boots": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Backpack": {
+          "stat": "Magi's"
+        },
+        "Accessory1": {
+          "stat": "Giver's"
+        },
+        "Accessory2": {
+          "stat": "Harrier's"
+        },
+        "Amulet": {
+          "stat": "Harrier's"
+        },
+        "Ring1": {
+          "stat": "Magi's"
+        },
+        "Ring2": {
+          "stat": "Magi's"
+        },
+        "Relic": {
+          "name": "Relic of Karakosa"
+        },
+        "WeaponA1": {
+          "type": "Mace",
+          "stat": "Giver's",
+          "upgrades": [
+            "Sigil of Transference"
+          ]
+        },
+        "WeaponA2": {
+          "type": "Shield",
+          "stat": "Giver's",
+          "upgrades": [
+            "Sigil of Paralyzation"
+          ]
+        }
+      },
+      "notes": "Infusions: Healing +5 Agony Infusion\nFood: Bowl of Fruit Salad with Mint Garnish\nUtility: Bountiful Maintenance Oil\nImported from https://snowcrows.com/builds/raids/engineer/heal-quickness-scrapper-mace-shield",
+      "updated": 1798631539767,
+      "roles": [
+        "heal",
+        "quick"
+      ],
+      "skillHints": {
+        "0": 5802,
+        "2": 5933,
+        "4": 31248,
+        "6": 10586,
+        "8": 30800
+      }
+    },
+    {
+      "id": "mya2s4ux7x6u",
+      "name": "Condition Mechanist - One Kit - Spear",
+      "profession": "Engineer",
+      "code": "[&DQMGJyY5RhUNGyoPhgAHARAbjQEOG4YACRuJAQAAAAAAAAAAAAAAAAAAAAACNgAJAQA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Coat": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Gloves": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Leggings": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Boots": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Backpack": {
+          "stat": "Viper's"
+        },
+        "Accessory1": {
+          "stat": "Viper's"
+        },
+        "Accessory2": {
+          "stat": "Viper's"
+        },
+        "Amulet": {
+          "stat": "Viper's"
+        },
+        "Ring1": {
+          "stat": "Viper's"
+        },
+        "Ring2": {
+          "stat": "Viper's"
+        },
+        "Relic": {
+          "name": "Relic of the Fractal"
+        },
+        "WeaponA1": {
+          "type": "Spear",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Earth",
+            "Sigil of Geomancy"
+          ]
+        }
+      },
+      "notes": "Infusions: Malign +5 Agony Infusion\nFood: Cilantro and Cured Meat Flatbread\nUtility: Master Tuning Crystal\nImported from https://snowcrows.com/builds/raids/engineer/condition-mechanist-one-kit-spear",
+      "updated": 1798631543193,
+      "roles": [
+        "condi"
+      ],
+      "skillHints": {
+        "0": 63049,
+        "2": 6020,
+        "4": 63113,
+        "6": 63111,
+        "8": 63095
+      }
+    },
+    {
+      "id": "mya2s5fjbwzy",
+      "name": "Power Mechanist - Rifle",
+      "profession": "Engineer",
+      "code": "[&DQMGNyYfRh8NG4QAhgCVARAbBwEaGwAACRuJAQAAAAAAAAAAAAAAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Berserker's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of the Thief"
+        },
+        "WeaponA1": {
+          "type": "Rifle",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Air"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/engineer/power-mechanist-rifle",
+      "updated": 1798634639111,
+      "roles": [
+        "power"
+      ],
+      "skillHints": {
+        "0": 63049,
+        "2": 5805,
+        "4": 63253,
+        "6": 63111,
+        "8": 63095
+      }
+    },
+    {
+      "id": "mya2s7o02zb1",
+      "name": "Power Alacrity Amalgam - Hammer",
+      "profession": "Engineer",
+      "code": "[&DQMGOyYvSy4qD4QAhgCVAQcBBwEmAQAAex2JAQAAAAAAAAAAAAAAAAAAAAACMwBVAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Diviner's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Diviner's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Diviner's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Diviner's"
+        },
+        "Accessory1": {
+          "stat": "Diviner's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Diviner's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of Bloodstone"
+        },
+        "WeaponA1": {
+          "type": "Hammer",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Impact"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/engineer/power-alacrity-amalgam-hammer",
+      "updated": 1798631546833,
+      "roles": [
+        "power",
+        "alac"
+      ],
+      "skillHints": {
+        "0": 21659,
+        "2": 5805,
+        "4": 5812,
+        "6": 6161,
+        "8": 76993
+      }
+    },
+    {
+      "id": "mya2s9anwj41",
+      "name": "Heal Alacrity Amalgam - Shortbow",
+      "profession": "Engineer",
+      "code": "[&DQMvOR0XSy6EAAAAlQEAAAAAAAAAAAAA+RIAAAAAAAAAAAAAAAAAAAAAAAABawAA]",
+      "gear": {
+        "Helm": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Giver's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Coat": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Gloves": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Leggings": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Boots": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Backpack": {
+          "stat": "Harrier's"
+        },
+        "Accessory1": {
+          "stat": "Giver's"
+        },
+        "Accessory2": {
+          "stat": "Harrier's"
+        },
+        "Amulet": {
+          "stat": "Harrier's"
+        },
+        "Ring1": {
+          "stat": "Harrier's"
+        },
+        "Ring2": {
+          "stat": "Harrier's"
+        },
+        "Relic": {
+          "name": "Relic of Karakosa"
+        },
+        "WeaponA1": {
+          "type": "Shortbow",
+          "stat": "Giver's",
+          "upgrades": [
+            "Sigil of Transference",
+            "Sigil of Paralyzation"
+          ]
+        }
+      },
+      "notes": "Infusions: Healing +5 Agony Infusion\nInfusions: Mystical +5 Agony Infusion\nFood: Bowl of Fruit Salad with Mint Garnish\nUtility: Bountiful Maintenance Oil\nImported from https://snowcrows.com/builds/raids/engineer/heal-alacrity-amalgam-shortbow",
+      "updated": 1798631548943,
+      "roles": [
+        "heal",
+        "alac"
+      ],
+      "skillHints": {
+        "0": 5802,
+        "2": 5933,
+        "4": 76790,
+        "6": 76790,
+        "8": 30800
+      }
+    },
+    {
+      "id": "mya2vcfd90so",
+      "name": "Power Alacrity Evoker - Toad - Scepter & Dagger",
+      "profession": "Elementalist",
+      "code": "[&DQYfHSk/UBliHXQAdx0AAL4BAADLAAAAah0AAAAAAAAAAAAAAAAAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Assassin's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Assassin's"
+        },
+        "Ring1": {
+          "stat": "Assassin's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of Bloodstone"
+        },
+        "WeaponA1": {
+          "type": "Scepter",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force"
+          ]
+        },
+        "WeaponA2": {
+          "type": "Dagger",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Accuracy"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/elementalist/power-alacrity-evoker-scepter-dagger",
+      "updated": 1798638342818,
+      "roles": [
+        "power",
+        "alac"
+      ],
+      "skillHints": {
+        "0": 76634,
+        "2": 76711,
+        "4": 5734,
+        "6": 5542,
+        "8": 76841
+      }
+    },
+    {
+      "id": "mya2ve45mfmx",
+      "name": "Heal Alacrity Tempest - Dagger & Warhorn",
+      "profession": "Elementalist",
+      "code": "[&DQYaGxEpMD/HEgAAwxIAAAAAAAAAAAAAJgAAAAAAAAAAAAAAAAAAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Coat": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Gloves": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Leggings": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Boots": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Backpack": {
+          "stat": "Giver's"
+        },
+        "Accessory1": {
+          "stat": "Giver's"
+        },
+        "Accessory2": {
+          "stat": "Giver's"
+        },
+        "Amulet": {
+          "stat": "Giver's"
+        },
+        "Ring1": {
+          "stat": "Harrier's"
+        },
+        "Ring2": {
+          "stat": "Harrier's"
+        },
+        "Relic": {
+          "name": "Relic of Karakosa"
+        },
+        "WeaponA1": {
+          "type": "Dagger",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Transference"
+          ]
+        },
+        "WeaponA2": {
+          "type": "Warhorn",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Paralyzation"
+          ]
+        }
+      },
+      "notes": "Infusions: Healing +5 Agony Infusion\nInfusions: Mystical +5 Agony Infusion\nFood: Bowl of Fruit Salad with Mint Garnish\nUtility: Bountiful Maintenance Oil\nImported from https://snowcrows.com/builds/raids/elementalist/heal-alacrity-tempest-dagger-warhorn",
+      "updated": 1798631695157,
+      "roles": [
+        "heal",
+        "alac"
+      ],
+      "skillHints": {
+        "0": 29535,
+        "2": 10586,
+        "4": 10586,
+        "6": 10586,
+        "8": 5666
+      }
+    },
+    {
+      "id": "mya2vfpbjpan",
+      "name": "Power Tempest - Dagger & Dagger",
+      "profession": "Elementalist",
+      "code": "[&DQYfHSkvMBfHEicPwxIAAL4BAADLAMsAJgCWAAAAAAAAAAAAAAAAAAAAAAADVgBnAC8AAA==]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Berserker's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of Fireworks"
+        },
+        "WeaponA1": {
+          "type": "Dagger",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force"
+          ]
+        },
+        "WeaponA2": {
+          "type": "Dagger",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Accuracy"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nInfusions: Precise +5 Agony Infusion\nFood: Plate of Coq Au Vin with Salsa\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/elementalist/power-tempest-dagger-dagger",
+      "updated": 1798631697215,
+      "roles": [
+        "power"
+      ],
+      "skillHints": {
+        "0": 29535,
+        "2": 30662,
+        "4": 5734,
+        "6": 5542,
+        "8": 5666
+      }
+    },
+    {
+      "id": "mya2vh1nel10",
+      "name": "Power Weaver - Sword & Dagger",
+      "profession": "Elementalist",
+      "code": "[&DQYfHSkfOBl0AHQAUAEAAL4BAAA1FwAAEhcAAAAAAAAAAAAAAAAAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Berserker's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of Fireworks"
+        },
+        "WeaponA1": {
+          "type": "Sword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force"
+          ]
+        },
+        "WeaponA2": {
+          "type": "Dagger",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Impact"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/elementalist/power-weaver-sword-dagger",
+      "updated": 1798631698955,
+      "roles": [
+        "power"
+      ],
+      "skillHints": {
+        "0": 5503,
+        "2": 5539,
+        "4": 5734,
+        "6": 40183,
+        "8": 43638
+      }
+    },
+    {
+      "id": "mya2vkp9p47e",
+      "name": "Heal Quickness Catalyst - Staff",
+      "profession": "Elementalist",
+      "code": "[&DQYROyUXQz8nDwAAAAAAAAAAAAAAAAAAJgAAAAAAAAAAAAAAAAAAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Coat": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Gloves": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Leggings": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Boots": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Backpack": {
+          "stat": "Giver's"
+        },
+        "Accessory1": {
+          "stat": "Giver's"
+        },
+        "Accessory2": {
+          "stat": "Giver's"
+        },
+        "Amulet": {
+          "stat": "Giver's"
+        },
+        "Ring1": {
+          "stat": "Harrier's"
+        },
+        "Ring2": {
+          "stat": "Harrier's"
+        },
+        "Relic": {
+          "name": "Relic of Karakosa"
+        },
+        "WeaponA1": {
+          "type": "Staff",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Transference",
+            "Sigil of Paralyzation"
+          ]
+        }
+      },
+      "notes": "Infusions: Healing +5 Agony Infusion\nFood: Bowl of Fruit Salad with Mint Garnish\nUtility: Bountiful Maintenance Oil\nImported from https://snowcrows.com/builds/raids/elementalist/heal-quickness-catalyst-staff",
+      "updated": 1798631703693,
+      "roles": [
+        "heal",
+        "quick"
+      ],
+      "skillHints": {
+        "0": 21656,
+        "2": 10586,
+        "4": 10586,
+        "6": 10586,
+        "8": 5666
+      }
+    },
+    {
+      "id": "mya2w8jcanbz",
+      "name": "Power Quickness Catalyst - Scepter & Dagger",
+      "profession": "Elementalist",
+      "code": "[&DQYpHx8dQz4nDycP+Br4Gr4B7hrLAMsAJgD3GgAAAAAAAAAAAAAAAAAAAAADVgAvAFkAAA==]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Diviner's"
+        },
+        "Accessory1": {
+          "stat": "Diviner's"
+        },
+        "Accessory2": {
+          "stat": "Diviner's"
+        },
+        "Amulet": {
+          "stat": "Diviner's"
+        },
+        "Ring1": {
+          "stat": "Diviner's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of Bloodstone"
+        },
+        "WeaponA1": {
+          "type": "Scepter",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force"
+          ]
+        },
+        "WeaponA2": {
+          "type": "Dagger",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Accuracy"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nInfusions: Precise +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/elementalist/power-quickness-catalyst-scepter-dagger",
+      "updated": 1798638261081,
+      "roles": [
+        "power",
+        "quick"
+      ],
+      "skillHints": {
+        "0": 21656,
+        "2": 62965,
+        "4": 5734,
+        "6": 5542,
+        "8": 25488
+      }
+    },
+    {
+      "id": "mya2wv1c0pr6",
+      "name": "Power Troubadour - Spear / Dagger & Sword",
+      "profession": "Mesmer",
+      "code": "[&DQcBHQoaSRdtAQAAZh0AAIIBAABpAQAA7RIAAAAAAAAAAAAAAAAAAAAAAAADBQBmAFkAAA==]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Assassin's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of Shackles"
+        },
+        "WeaponA1": {
+          "type": "Spear",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Accuracy"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Dagger",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Sword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Accuracy"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nInfusions: Precise +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/mesmer/power-troubadour-spear-dagger-sword",
+      "updated": 1798637558635,
+      "roles": [
+        "power"
+      ],
+      "skillHints": {
+        "0": 76790,
+        "2": 77066,
+        "4": 29578,
+        "6": 10211,
+        "8": 29519
+      }
+    },
+    {
+      "id": "mya2wx2f220b",
+      "name": "Heal Quickness Troubadour - Rifle",
+      "profession": "Mesmer",
+      "code": "[&DQcXKi06SRptAW0BUx2AAQAAagEAAIIBAADtEgAAAAAAAAAAAAAAAAAAAAADWQBWAGYAAA==]",
+      "gear": {
+        "Helm": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Coat": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Gloves": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Leggings": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Boots": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Backpack": {
+          "stat": "Harrier's"
+        },
+        "Accessory1": {
+          "stat": "Giver's"
+        },
+        "Accessory2": {
+          "stat": "Harrier's"
+        },
+        "Amulet": {
+          "stat": "Giver's"
+        },
+        "Ring1": {
+          "stat": "Giver's"
+        },
+        "Ring2": {
+          "stat": "Harrier's"
+        },
+        "Relic": {
+          "name": "Relic of Febe"
+        },
+        "WeaponA1": {
+          "type": "Rifle",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Transference",
+            "Sigil of Paralyzation"
+          ]
+        }
+      },
+      "notes": "Infusions: Healing +5 Agony Infusion\nFood: Bowl of Fruit Salad with Mint Garnish\nUtility: Bountiful Maintenance Oil\nImported from https://snowcrows.com/builds/raids/mesmer/heal-quickness-troubadour-rifle-only",
+      "updated": 1798631766375,
+      "roles": [
+        "heal",
+        "quick"
+      ]
+    },
+    {
+      "id": "mya2x8ruc7u4",
+      "name": "Condition Virtuoso - Dagger & Sword / Pistol",
+      "profession": "Mesmer",
+      "code": "[&DQcBHRgdQjsjDwAAgQEAAIMBAACPAQAA5RoAAAAAAAAAAAAAAAAAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Rampager's",
+          "upgrades": [
+            "Rune of the Krait"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Rampager's",
+          "upgrades": [
+            "Rune of the Krait"
+          ]
+        },
+        "Coat": {
+          "stat": "Sinister",
+          "upgrades": [
+            "Rune of the Krait"
+          ]
+        },
+        "Gloves": {
+          "stat": "Rampager's",
+          "upgrades": [
+            "Rune of the Krait"
+          ]
+        },
+        "Leggings": {
+          "stat": "Sinister",
+          "upgrades": [
+            "Rune of the Krait"
+          ]
+        },
+        "Boots": {
+          "stat": "Sinister",
+          "upgrades": [
+            "Rune of the Krait"
+          ]
+        },
+        "Backpack": {
+          "stat": "Rampager's"
+        },
+        "Accessory1": {
+          "stat": "Sinister"
+        },
+        "Accessory2": {
+          "stat": "Sinister"
+        },
+        "Amulet": {
+          "stat": "Sinister"
+        },
+        "Ring1": {
+          "stat": "Rampager's"
+        },
+        "Ring2": {
+          "stat": "Rampager's"
+        },
+        "Relic": {
+          "name": "Relic of the Aristocracy"
+        },
+        "WeaponA1": {
+          "type": "Dagger",
+          "stat": "Sinister",
+          "upgrades": [
+            "Sigil of Agony"
+          ]
+        },
+        "WeaponA2": {
+          "type": "Sword",
+          "stat": "Sinister",
+          "upgrades": [
+            "Sigil of Earth"
+          ]
+        },
+        "WeaponB2": {
+          "stat": "Sinister",
+          "type": "Pistol",
+          "upgrades": [
+            "Sigil of Earth"
+          ]
+        }
+      },
+      "notes": "Infusions: Malign +5 Agony Infusion\nFood: Spherified Cilantro Oyster Soup\nUtility: Toxic Tuning Crystal\nImported from https://snowcrows.com/builds/raids/mesmer/condition-virtuoso-dagger-sword-pistol",
+      "updated": 1798631781546,
+      "roles": [
+        "condi"
+      ],
+      "skillHints": {
+        "0": 21750,
+        "2": 10232,
+        "4": 10234,
+        "6": 10267,
+        "8": 24755
+      }
+    },
+    {
+      "id": "mya2xbh8d749",
+      "name": "Power Virtuoso - Spear / Greatsword",
+      "profession": "Mesmer",
+      "code": "[&DQcBHQoZQiojDwAA3RoAAI8BAABpAWkB5RoAAAAAAAAAAAAAAAAAAAAAAAACMgAJAQA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Assassin's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Berserker's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of Fireworks"
+        },
+        "WeaponA1": {
+          "type": "Spear",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Accuracy"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Greatsword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Accuracy"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nInfusions: Precise +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/mesmer/power-virtuoso-spear-greatsword",
+      "updated": 1798637573635,
+      "roles": [
+        "power"
+      ],
+      "skillHints": {
+        "0": 21750,
+        "2": 10267,
+        "4": 62553,
+        "6": 10211,
+        "8": 24755
+      }
+    },
+    {
+      "id": "mya2xcvl9chm",
+      "name": "Power Boon Chronomancer - Greatsword / Dagger & Sword",
+      "profession": "Mesmer",
+      "code": "[&DQcBHQoZKBUjDyMPBBNrAWkBaQGPAY8BsxLtEgAAAAAAAAAAAAAAAAAAAAADMgAvADEAAA==]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Assassin's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Berserker's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of the Claw"
+        },
+        "WeaponA1": {
+          "type": "Greatsword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Accuracy"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Dagger",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Sword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Accuracy"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nInfusions: Precise +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/mesmer/power-boon-chronomancer-greatsword-dagger-sword",
+      "updated": 1798637549590,
+      "roles": [
+        "power"
+      ],
+      "skillHints": {
+        "0": 21750,
+        "2": 30525,
+        "4": 30814,
+        "6": 10211,
+        "8": 30359
+      }
+    },
+    {
+      "id": "mya2xe906n4u",
+      "name": "Heal Boon Chronomancer - Rifle",
+      "profession": "Mesmer",
+      "code": "[&DQctOhcqKCttAQAAzxIAAJMSAACHEgAA7RIAAAAAAAAAAAAAAAAAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Coat": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Gloves": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Leggings": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Boots": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Backpack": {
+          "stat": "Harrier's"
+        },
+        "Accessory1": {
+          "stat": "Giver's"
+        },
+        "Accessory2": {
+          "stat": "Harrier's"
+        },
+        "Amulet": {
+          "stat": "Giver's"
+        },
+        "Ring1": {
+          "stat": "Giver's"
+        },
+        "Ring2": {
+          "stat": "Harrier's"
+        },
+        "Relic": {
+          "name": "Relic of Febe"
+        },
+        "WeaponA1": {
+          "type": "Rifle",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Transference",
+            "Sigil of Paralyzation"
+          ]
+        }
+      },
+      "notes": "Infusions: Healing +5 Agony Infusion\nFood: Bowl of Fruit Salad with Mint Garnish\nUtility: Bountiful Maintenance Oil\nImported from https://snowcrows.com/builds/raids/mesmer/heal-boon-chronomancer-rifle-only",
+      "updated": 1798631788644,
+      "roles": [
+        "heal"
+      ]
+    },
+    {
+      "id": "mya2y6e5a5c3",
+      "name": "Power Quickness Ritualist - Greatsword / Spear",
+      "profession": "Necromancer",
+      "code": "[&DQg1KTIlTCuHHaIAdQEAAI4dAABVHQAAlQAAAAAAAAAAAAAAAAAAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Assassin's",
+          "upgrades": [
+            "Rune of Fireworks"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of Fireworks"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of Fireworks"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of Fireworks"
+          ]
+        },
+        "Leggings": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of Fireworks"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of Fireworks"
+          ]
+        },
+        "Backpack": {
+          "stat": "Berserker's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of the Claw"
+        },
+        "WeaponA1": {
+          "type": "Greatsword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Accuracy"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Spear",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Accuracy"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nInfusions: Precise +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/necromancer/power-quickness-ritualist-greatsword-spear",
+      "updated": 1798631825117,
+      "roles": [
+        "power",
+        "quick"
+      ],
+      "skillHints": {
+        "0": 77259,
+        "2": 10622,
+        "4": 76739,
+        "6": 76975,
+        "8": 10646
+      }
+    },
+    {
+      "id": "mya2y843s3ib",
+      "name": "Power Harbinger - Greatsword / Spear",
+      "profession": "Necromancer",
+      "code": "[&DQg1KTIlQBXnGigPQAGBAIEAQAHUGnUB6BqVAAAAAAAAAAAAAAAAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Assassin's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Leggings": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Backpack": {
+          "stat": "Berserker's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of the Claw"
+        },
+        "WeaponA1": {
+          "type": "Greatsword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Accuracy"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Spear",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Accuracy"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nInfusions: Precise +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/necromancer/power-harbinger-greatsword-spear",
+      "updated": 1798631827348,
+      "roles": [
+        "power"
+      ],
+      "skillHints": {
+        "0": 62667,
+        "2": 10607,
+        "4": 10674,
+        "6": 62530,
+        "8": 62655
+      }
+    },
+    {
+      "id": "mya2y9imgh0m",
+      "name": "Condition Harbinger - Pistol & Torch / Scepter & Dagger",
+      "profession": "Necromancer",
+      "code": "[&DQgnNTI1QB/nGgAAgAAAAPUAAADUGgAA6BoAAAAAAAAAAAAAAAAAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Coat": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Gloves": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Leggings": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Boots": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Backpack": {
+          "stat": "Viper's"
+        },
+        "Accessory1": {
+          "stat": "Viper's"
+        },
+        "Accessory2": {
+          "stat": "Viper's"
+        },
+        "Amulet": {
+          "stat": "Viper's"
+        },
+        "Ring1": {
+          "stat": "Viper's"
+        },
+        "Ring2": {
+          "stat": "Viper's"
+        },
+        "Relic": {
+          "name": "Relic of the Fractal"
+        },
+        "WeaponA1": {
+          "type": "Pistol",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Torment"
+          ]
+        },
+        "WeaponA2": {
+          "type": "Torch",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Demons"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Scepter",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Bursting"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Dagger",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Demons"
+          ]
+        }
+      },
+      "notes": "Infusions: Spiteful +5 Agony Infusion\nFood: Salsa-Topped Veggie Flatbread\nUtility: Master Tuning Crystal\nImported from https://snowcrows.com/builds/raids/necromancer/condition-harbinger-pistol-torch-scepter-dagger",
+      "updated": 1798631829166,
+      "roles": [
+        "condi"
+      ],
+      "skillHints": {
+        "0": 62667,
+        "2": 10544,
+        "4": 10562,
+        "6": 62530,
+        "8": 62655
+      }
+    },
+    {
+      "id": "mya2yaxhmvzo",
+      "name": "Heal Alacrity Scourge - Staff / Dagger & Warhorn",
+      "profession": "Necromancer",
+      "code": "[&DQgnNhM2PD0SAAAAJBcAAIAAAAAAAAAAlQAAAAAAAAAAAAAAAAAAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Coat": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Gloves": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Leggings": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Boots": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Backpack": {
+          "stat": "Magi's"
+        },
+        "Accessory1": {
+          "stat": "Giver's"
+        },
+        "Accessory2": {
+          "stat": "Harrier's"
+        },
+        "Amulet": {
+          "stat": "Giver's"
+        },
+        "Ring1": {
+          "stat": "Giver's"
+        },
+        "Ring2": {
+          "stat": "Magi's"
+        },
+        "Relic": {
+          "name": "Relic of the Midnight King"
+        },
+        "WeaponA1": {
+          "type": "Staff",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Concentration",
+            "Sigil of Transference"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Dagger",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Concentration"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Warhorn",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Transference"
+          ]
+        }
+      },
+      "notes": "Infusions: Healing +5 Agony Infusion\nFood: Bowl of Fruit Salad with Mint Garnish\nUtility: Bountiful Maintenance Oil\nImported from https://snowcrows.com/builds/raids/necromancer/heal-alacrity-scourge-staff-dagger-warhorn",
+      "updated": 1798631830997,
+      "roles": [
+        "heal",
+        "alac"
+      ],
+      "skillHints": {
+        "0": 10527,
+        "2": 42935,
+        "4": 10586,
+        "6": 10586,
+        "8": 10646
+      }
+    },
+    {
+      "id": "mya2yc1cqrsp",
+      "name": "Power Reaper - Greatsword / Spear",
+      "profession": "Necromancer",
+      "code": "[&DQg1KTIlIjbBEigPQAGBAIEAQAHxEnUBlQCVAAAAAAAAAAAAAAAAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Assassin's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Berserker's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of Fireworks"
+        },
+        "WeaponA1": {
+          "type": "Greatsword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Accuracy"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Spear",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Accuracy"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nInfusions: Precise +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/necromancer/power-reaper-greatsword-spear",
+      "updated": 1798637821804,
+      "roles": [
+        "power"
+      ],
+      "skillHints": {
+        "0": 30488,
+        "2": 10607,
+        "4": 10674,
+        "6": 29414,
+        "8": 10646
+      }
+    },
+    {
+      "id": "mya2zaxzsi23",
+      "name": "Power Galeshot - Longbow / Axe & Axe",
+      "profession": "Ranger",
+      "code": "[&DQQIFh45Ti9UHQAAgx0AAKwBAABcHQAAWx0AAAY7BQAAAAAAAAAAAAAAAAACIwAFAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Leggings": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Backpack": {
+          "stat": "Berserker's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of the Claw"
+        },
+        "WeaponA1": {
+          "type": "Longbow",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Impact"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Axe",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Axe",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Hydromancy"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/ranger/power-galeshot-longbow-axe-axe",
+      "updated": 1798634353809,
+      "roles": [
+        "power"
+      ],
+      "skillHints": {
+        "0": 31914,
+        "2": 76757,
+        "4": 12491,
+        "6": 77264,
+        "8": 76979
+      }
+    },
+    {
+      "id": "mya2zch7aalo",
+      "name": "Power Quickness Untamed - Beastmastery - Hammer / Sword & Axe",
+      "profession": "Ranger",
+      "code": "[&DQQgHx45SB95ABQbtgC2AKUBvACsAawB7QAPG0ACFS8AAAAAAAAAAAAAAAADMwBaAAUAAmf3AACb9gAA]",
+      "gear": {
+        "Helm": {
+          "stat": "Diviner's",
+          "upgrades": [
+            "Rune of Fireworks"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of Fireworks"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of Fireworks"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of Fireworks"
+          ]
+        },
+        "Leggings": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of Fireworks"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of Fireworks"
+          ]
+        },
+        "Backpack": {
+          "stat": "Berserker's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of the Claw"
+        },
+        "WeaponA1": {
+          "type": "Hammer",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Concentration"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Sword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Axe",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Concentration"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/ranger/power-quickness-untamed-hammer-sword-axe",
+      "updated": 1798631879659,
+      "roles": [
+        "power",
+        "quick"
+      ],
+      "skillHints": {
+        "0": 31914,
+        "2": 12493,
+        "4": 12633,
+        "6": 12491,
+        "8": 12516
+      }
+    },
+    {
+      "id": "mya2ze9x8k9h",
+      "name": "Condition Druid - Dagger & Torch / Axe & Dagger",
+      "profession": "Ranger",
+      "code": "[&DQQeLSE3BT95AAAAvwAAALoAAAC9AAAAwAAAAAY5AAAAAAAAAAAAAAAAAAAAAA==]",
+      "gear": {
+        "Helm": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Coat": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Gloves": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Leggings": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Boots": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Backpack": {
+          "stat": "Viper's"
+        },
+        "Accessory1": {
+          "stat": "Viper's"
+        },
+        "Accessory2": {
+          "stat": "Viper's"
+        },
+        "Amulet": {
+          "stat": "Viper's"
+        },
+        "Ring1": {
+          "stat": "Viper's"
+        },
+        "Ring2": {
+          "stat": "Viper's"
+        },
+        "Relic": {
+          "name": "Relic of the Fractal"
+        },
+        "WeaponA1": {
+          "type": "Dagger",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Bursting"
+          ]
+        },
+        "WeaponA2": {
+          "type": "Torch",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Doom"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Axe",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Bursting"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Dagger",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Geomancy"
+          ]
+        }
+      },
+      "notes": "Infusions: Spiteful +5 Agony Infusion\nFood: Salsa-Topped Veggie Flatbread\nUtility: Potent Master Tuning Crystal\nImported from https://snowcrows.com/builds/raids/ranger/condition-druid-dagger-torch-axe-dagger",
+      "updated": 1798631881989,
+      "roles": [
+        "condi"
+      ],
+      "skillHints": {
+        "0": 31914,
+        "2": 12496,
+        "4": 12498,
+        "6": 12537,
+        "8": 12580
+      }
+    },
+    {
+      "id": "mya2zfo2xrw3",
+      "name": "Heal Alacrity Druid - Staff / Mace & Warhorn",
+      "profession": "Ranger",
+      "code": "[&DQQIHxk6BRoJEwAAvQAAALkAAADmEgAAtBIAAD0wAAAAAAAAAAAAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Coat": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Gloves": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Leggings": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Boots": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Backpack": {
+          "stat": "Harrier's"
+        },
+        "Accessory1": {
+          "stat": "Giver's"
+        },
+        "Accessory2": {
+          "stat": "Harrier's"
+        },
+        "Amulet": {
+          "stat": "Giver's"
+        },
+        "Ring1": {
+          "stat": "Harrier's"
+        },
+        "Ring2": {
+          "stat": "Giver's"
+        },
+        "Relic": {
+          "name": "Relic of Karakosa"
+        },
+        "WeaponA1": {
+          "type": "Staff",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Paralyzation",
+            "Sigil of Transference"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Mace",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Paralyzation"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Warhorn",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Transference"
+          ]
+        }
+      },
+      "notes": "Infusions: Healing +5 Agony Infusion\nFood: Bowl of Fruit Salad with Mint Garnish\nUtility: Bountiful Maintenance Oil\nImported from https://snowcrows.com/builds/raids/ranger/heal-alacrity-druid-staff-mace-warhorn",
+      "updated": 1798631883794,
+      "roles": [
+        "heal",
+        "alac"
+      ],
+      "skillHints": {
+        "0": 31407,
+        "2": 12498,
+        "4": 12495,
+        "6": 31746,
+        "8": 31677
+      }
+    },
+    {
+      "id": "mya30niw0shp",
+      "name": "Power Alacrity Antiquary - Sword & Pistol",
+      "profession": "Thief",
+      "code": "[&DQUcPSMbTS+FAAwBWR0AADMBNAFgHVYBfB0AAAAAAAAAAAAAAAAAAAAAAAACWQAJAQA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Berserker's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of the Thief"
+        },
+        "WeaponA1": {
+          "type": "Sword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force"
+          ]
+        },
+        "WeaponA2": {
+          "type": "Pistol",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Concentration"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nFood: Spherified Cilantro Oyster Soup\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/thief/power-alacrity-antiquary-sword-pistol-only",
+      "updated": 1798634374996,
+      "roles": [
+        "power",
+        "alac"
+      ],
+      "skillHints": {
+        "0": 13050,
+        "2": 76725,
+        "4": 13046,
+        "6": 77230,
+        "8": 77255
+      }
+    },
+    {
+      "id": "mya30v845naj",
+      "name": "Heal Alacrity Specter - Scepter & Pistol",
+      "profession": "Thief",
+      "code": "[&DQUUFSwnRz0VG4UACBszAQcbVwFYAC8BDgEOAQAAAAAAAAAAAAAAAAAAAAADVgA2AC8AAA==]",
+      "gear": {
+        "Helm": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Giver's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Coat": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Gloves": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Leggings": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Boots": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Backpack": {
+          "stat": "Minstrel's"
+        },
+        "Accessory1": {
+          "stat": "Minstrel's"
+        },
+        "Accessory2": {
+          "stat": "Minstrel's"
+        },
+        "Amulet": {
+          "stat": "Giver's"
+        },
+        "Ring1": {
+          "stat": "Harrier's"
+        },
+        "Ring2": {
+          "stat": "Harrier's"
+        },
+        "Relic": {
+          "name": "Relic of Karakosa"
+        },
+        "WeaponA1": {
+          "type": "Scepter",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Concentration"
+          ]
+        },
+        "WeaponA2": {
+          "type": "Pistol",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Transference"
+          ]
+        }
+      },
+      "notes": "Infusions: Healing +5 Agony Infusion\nFood: Bowl of Fruit Salad with Mint Garnish\nUtility: Bountiful Maintenance Oil\nImported from https://snowcrows.com/builds/raids/thief/heal-alacrity-specter-scepter-pistol",
+      "updated": 1798634426168,
+      "roles": [
+        "heal",
+        "alac"
+      ],
+      "skillHints": {
+        "0": 63292,
+        "2": 63323,
+        "4": 63230,
+        "6": 0,
+        "8": 0
+      }
+    },
+    {
+      "id": "mya30ybj9k6v",
+      "name": "Condition Specter - Scepter & Dagger / Scepter & Dagger",
+      "profession": "Thief",
+      "code": "[&DQUcGyw3RxUVG4UACwFVAQYbPgEvAS8BDgEOAQAAAAAAAAAAAAAAAAAAAAACCQFVAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Coat": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Gloves": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Leggings": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Boots": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Backpack": {
+          "stat": "Viper's"
+        },
+        "Accessory1": {
+          "stat": "Viper's"
+        },
+        "Accessory2": {
+          "stat": "Viper's"
+        },
+        "Amulet": {
+          "stat": "Viper's"
+        },
+        "Ring1": {
+          "stat": "Viper's"
+        },
+        "Ring2": {
+          "stat": "Viper's"
+        },
+        "Relic": {
+          "name": "Relic of the Fractal"
+        },
+        "WeaponA1": {
+          "type": "Scepter",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Earth"
+          ]
+        },
+        "WeaponA2": {
+          "type": "Dagger",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Doom"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Scepter",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Torment"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Dagger",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Geomancy"
+          ]
+        }
+      },
+      "notes": "Infusions: Malign +5 Agony Infusion\nFood: Meaty Asparagus Skewer\nUtility: Toxic Tuning Crystal\nImported from https://snowcrows.com/builds/raids/thief/condition-specter-scepter-dagger-only",
+      "updated": 1798631954623,
+      "roles": [
+        "condi"
+      ],
+      "skillHints": {
+        "0": 63292,
+        "2": 13037,
+        "4": 63276,
+        "6": 13026,
+        "8": 13082
+      }
+    },
+    {
+      "id": "mya3155ncare",
+      "name": "Power Quickness Deadeye - Rifle / Dagger & Pistol",
+      "profession": "Thief",
+      "code": "[&DQUcPSMbOj/xFQAAMwEAACAXAACsFgAAPRYAAAAAAAAAAAAAAAAAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Assassin's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of the Deadeye"
+        },
+        "WeaponA1": {
+          "type": "Rifle",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Impact"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Dagger",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Pistol",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Impact"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nInfusions: Precise +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/thief/power-quickness-deadeye-rifle-dagger-pistol",
+      "updated": 1798634383517,
+      "roles": [
+        "power",
+        "quick"
+      ],
+      "skillHints": {
+        "0": 45088,
+        "2": 13046,
+        "4": 41372,
+        "6": 41158,
+        "8": 45508
+      }
+    },
+    {
+      "id": "mya316hi3qgs",
+      "name": "Power Daredevil - Dagger & Dagger / Axe & Pistol",
+      "profession": "Thief",
+      "code": "[&DQUcPSMbBzsMAQwBsBIAADMBNAEpE1YBKAAAAAAAAAAAAAAAAAAAAAAAAAADBQA2AC8AAA==]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Assassin's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of the Eagle"
+        },
+        "WeaponA1": {
+          "type": "Dagger",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force"
+          ]
+        },
+        "WeaponA2": {
+          "type": "Dagger",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Impact"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Axe",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Pistol",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Impact"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nInfusions: Precise +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/thief/power-daredevil-dagger-dagger-axe-pistol",
+      "updated": 1798634379556,
+      "roles": [
+        "power"
+      ],
+      "skillHints": {
+        "0": 13027,
+        "2": 30868,
+        "4": 13046,
+        "6": 30369,
+        "8": 13082
+      }
+    },
+    {
+      "id": "mya3272t7d9p",
+      "name": "Condition Quickness Firebrand - Pistol & Pistol / Axe & Torch",
+      "profession": "Guardian",
+      "code": "[&DQEQGi4ZPhpLFwAAehYAABUXAAAxAQAAGBYAAAAAAAAAAAAAAAAAAAAAAAADNgAFAGYAAA==]",
+      "gear": {
+        "Helm": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Coat": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Gloves": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Leggings": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Boots": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Backpack": {
+          "stat": "Sinister"
+        },
+        "Accessory1": {
+          "stat": "Viper's"
+        },
+        "Accessory2": {
+          "stat": "Viper's"
+        },
+        "Amulet": {
+          "stat": "Viper's"
+        },
+        "Ring1": {
+          "stat": "Viper's"
+        },
+        "Ring2": {
+          "stat": "Viper's"
+        },
+        "Relic": {
+          "name": "Relic of the Last Tyrant"
+        },
+        "WeaponA1": {
+          "type": "Pistol",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Bursting"
+          ]
+        },
+        "WeaponA2": {
+          "type": "Pistol",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Smoldering"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Axe",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Bursting"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Torch",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Smoldering"
+          ]
+        }
+      },
+      "notes": "Infusions: Malign +5 Agony Infusion\nFood: Cilantro and Cured Meat Flatbread\nUtility: Toxic Tuning Crystal\nImported from https://snowcrows.com/builds/raids/guardian/condition-quickness-firebrand-axe-torch-pistol-pistol",
+      "updated": 1798632012629,
+      "roles": [
+        "condi",
+        "quick"
+      ],
+      "skillHints": {
+        "0": 41714,
+        "2": 40915,
+        "4": 46148,
+        "6": 9151,
+        "8": 43357
+      }
+    },
+    {
+      "id": "mya32bceqiy9",
+      "name": "Power Luminary - Spear / Greatsword",
+      "profession": "Guardian",
+      "code": "[&DQEqOhA+US8mDwAA/gAAAFYdAABdHQAAZx0AAAAAAAAAAAAAAAAAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Coat": {
+          "stat": "Dragon's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Leggings": {
+          "stat": "Dragon's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Backpack": {
+          "stat": "Dragon's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Dragon's"
+        },
+        "Ring1": {
+          "stat": "Dragon's"
+        },
+        "Ring2": {
+          "stat": "Dragon's"
+        },
+        "Relic": {
+          "name": "Relic of the Claw"
+        },
+        "WeaponA1": {
+          "type": "Spear",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Hydromancy"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Greatsword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Impact"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/guardian/power-luminary-spear-greatsword",
+      "updated": 1798632018158,
+      "roles": [
+        "power"
+      ],
+      "skillHints": {
+        "0": 21664,
+        "2": 77078,
+        "4": 76813,
+        "6": 9093,
+        "8": 77198
+      }
+    },
+    {
+      "id": "mya32cn14ca3",
+      "name": "Heal Alacrity Luminary - Spear / Staff",
+      "profession": "Guardian",
+      "code": "[&DQExLy47URdhHQMBNQFMAQAAAAAAADYBiRIAAAAAAAAAAAAAAAAAAAAAAAACCQFZAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Water"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Water"
+          ]
+        },
+        "Coat": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Water"
+          ]
+        },
+        "Gloves": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Water"
+          ]
+        },
+        "Leggings": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Water"
+          ]
+        },
+        "Boots": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Water"
+          ]
+        },
+        "Backpack": {
+          "stat": "Magi's"
+        },
+        "Accessory1": {
+          "stat": "Harrier's"
+        },
+        "Accessory2": {
+          "stat": "Harrier's"
+        },
+        "Amulet": {
+          "stat": "Giver's"
+        },
+        "Ring1": {
+          "stat": "Giver's"
+        },
+        "Ring2": {
+          "stat": "Giver's"
+        },
+        "Relic": {
+          "name": "Relic of Karakosa"
+        },
+        "WeaponA1": {
+          "type": "Spear",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Concentration",
+            "Sigil of Transference"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Staff",
+          "stat": "Minstrel's",
+          "upgrades": [
+            "Sigil of Concentration",
+            "Sigil of Transference"
+          ]
+        }
+      },
+      "notes": "Infusions: Healing +5 Agony Infusion\nFood: Bowl of Fruit Salad with Mint Garnish\nUtility: Bountiful Maintenance Oil\nImported from https://snowcrows.com/builds/raids/guardian/heal-alacrity-luminary-spear-staff",
+      "updated": 1798633704979,
+      "roles": [
+        "heal",
+        "alac"
+      ],
+      "skillHints": {
+        "0": 76621,
+        "2": 9152,
+        "4": 76790,
+        "6": 76790,
+        "8": 76790
+      }
+    },
+    {
+      "id": "mya32e8brnen",
+      "name": "Condition Willbender - Pistol & Torch / Pistol",
+      "profession": "Guardian",
+      "code": "[&DQEQGi4XQSUmDwAATAEAANgaAAAxAQAA6RoAAAAAAAAAAAAAAAAAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of Balthazar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of Balthazar"
+          ]
+        },
+        "Coat": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of Balthazar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of Balthazar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of Balthazar"
+          ]
+        },
+        "Boots": {
+          "stat": "Viper's",
+          "upgrades": [
+            "Rune of Balthazar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Sinister"
+        },
+        "Accessory1": {
+          "stat": "Sinister"
+        },
+        "Accessory2": {
+          "stat": "Sinister"
+        },
+        "Amulet": {
+          "stat": "Sinister"
+        },
+        "Ring1": {
+          "stat": "Sinister"
+        },
+        "Ring2": {
+          "stat": "Viper's"
+        },
+        "Relic": {
+          "name": "Relic of the Last Tyrant"
+        },
+        "WeaponA1": {
+          "type": "Pistol",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Bursting"
+          ]
+        },
+        "WeaponA2": {
+          "type": "Torch",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Air"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Pistol",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Torment"
+          ]
+        }
+      },
+      "notes": "Infusions: Malign +5 Agony Infusion\nFood: Cilantro and Cured Meat Flatbread\nUtility: Toxic Tuning Crystal\nImported from https://snowcrows.com/builds/raids/guardian/condition-willbender-pistol-torch-pistol",
+      "updated": 1798632021899,
+      "roles": [
+        "condi"
+      ],
+      "skillHints": {
+        "0": 21664,
+        "2": 9187,
+        "4": 62565,
+        "6": 9151,
+        "8": 62561
+      }
+    },
+    {
+      "id": "mya32fwjeox4",
+      "name": "Power Dragonhunter - Radiance - Spear / Greatsword",
+      "profession": "Guardian",
+      "code": "[&DQEqOhA/Gzm8EgAAihIAAEgBAAD+AAAAtRIAAAAAAAAAAAAAAAAAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Coat": {
+          "stat": "Dragon's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Leggings": {
+          "stat": "Dragon's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Dragonhunter"
+          ]
+        },
+        "Backpack": {
+          "stat": "Dragon's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Dragon's"
+        },
+        "Ring1": {
+          "stat": "Dragon's"
+        },
+        "Ring2": {
+          "stat": "Dragon's"
+        },
+        "Relic": {
+          "name": "Relic of the Dragonhunter"
+        },
+        "WeaponA1": {
+          "type": "Spear",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Impact"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Greatsword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Impact"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/guardian/power-dragonhunter-radiance-spear-greatsword",
+      "updated": 1798632024067,
+      "roles": [
+        "power"
+      ],
+      "skillHints": {
+        "0": 30025,
+        "2": 30364,
+        "4": 9168,
+        "6": 9093,
+        "8": 30273
+      }
+    },
+    {
+      "id": "mya33kgferk0",
+      "name": "Power Quickness Conduit - Staff / Sword & Sword",
+      "profession": "Revenant",
+      "code": "[&DQkDNg8qTzXcEQAA1BEAACsSAAAGEgAAyhEAAAgCAADUESsSBhIAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Diviner's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Diviner's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Diviner's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Diviner's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of Peitha"
+        },
+        "WeaponA1": {
+          "type": "Staff",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Concentration"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Sword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Sword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Concentration"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/revenant/power-quickness-conduit-staff-sword-sword",
+      "updated": 1798634329742,
+      "roles": [
+        "power",
+        "quick"
+      ]
+    },
+    {
+      "id": "mya33ngkuwzk",
+      "name": "Condition Alacrity Renegade - Shortbow / Mace & Axe",
+      "profession": "Revenant",
+      "code": "[&DQkOHQMmPzrcEQAA1BEAACsSAAAGEgAAyhEAAAUEAAArEtQRBhIAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Ritualist's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Ritualist's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Coat": {
+          "stat": "Ritualist's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Gloves": {
+          "stat": "Ritualist's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Leggings": {
+          "stat": "Ritualist's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Boots": {
+          "stat": "Ritualist's",
+          "upgrades": [
+            "Rune of the Trapper"
+          ]
+        },
+        "Backpack": {
+          "stat": "Ritualist's"
+        },
+        "Accessory1": {
+          "stat": "Ritualist's"
+        },
+        "Accessory2": {
+          "stat": "Ritualist's"
+        },
+        "Amulet": {
+          "stat": "Ritualist's"
+        },
+        "Ring1": {
+          "stat": "Ritualist's"
+        },
+        "Ring2": {
+          "stat": "Ritualist's"
+        },
+        "Relic": {
+          "name": "Relic of the Fractal"
+        },
+        "WeaponA1": {
+          "type": "Shortbow",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Torment",
+            "Sigil of Geomancy"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Mace",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Earth"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Axe",
+          "stat": "Viper's",
+          "upgrades": [
+            "Sigil of Doom"
+          ]
+        }
+      },
+      "notes": "Infusions: Malign +5 Agony Infusion\nFood: Cilantro and Cured Meat Flatbread\nUtility: Magnanimous Tuning Crystal\nImported from https://snowcrows.com/builds/raids/revenant/condition-alacrity-renegade-shortbow-mace-axe",
+      "updated": 1798634763209,
+      "roles": [
+        "condi",
+        "alac"
+      ]
+    },
+    {
+      "id": "mya33oicojjh",
+      "name": "Power Alacrity Renegade - Greatsword / Sword & Sword",
+      "profession": "Revenant",
+      "code": "[&DQkDJg8qPzrcEQAA1BEAACsSAAAGEgAAyhEAAAUCAADUESsSBhIAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Diviner's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Diviner's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Diviner's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Diviner's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Diviner's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Diviner's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Diviner's"
+        },
+        "Accessory1": {
+          "stat": "Dragon's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Diviner's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of Shackles"
+        },
+        "WeaponA1": {
+          "type": "Greatsword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Hydromancy"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Sword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Sword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Air"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/revenant/power-alacrity-renegade-greatsword-sword-sword",
+      "updated": 1798634778644,
+      "roles": [
+        "power",
+        "alac"
+      ]
+    },
+    {
+      "id": "mya33qcxngtk",
+      "name": "Heal Quickness Herald - Staff / Scepter & Shield",
+      "profession": "Revenant",
+      "code": "[&DQkMFQMmNBXcEQAABhIAACsSAADUEQAAyhEAAAEGAAArEgYS1BEAAAAAAAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Coat": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Gloves": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Leggings": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Boots": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Backpack": {
+          "stat": "Harrier's"
+        },
+        "Accessory1": {
+          "stat": "Cleric's"
+        },
+        "Accessory2": {
+          "stat": "Cleric's"
+        },
+        "Amulet": {
+          "stat": "Cleric's"
+        },
+        "Ring1": {
+          "stat": "Cleric's"
+        },
+        "Ring2": {
+          "stat": "Cleric's"
+        },
+        "Relic": {
+          "name": "Relic of the Flock"
+        },
+        "WeaponA1": {
+          "type": "Staff",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Renewal",
+            "Sigil of Transference"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Scepter",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Water"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Shield",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Transference"
+          ]
+        }
+      },
+      "notes": "Infusions: Healing +5 Agony Infusion\nFood: Bowl of Fruit Salad with Mint Garnish\nUtility: Bountiful Maintenance Oil\nImported from https://snowcrows.com/builds/raids/revenant/heal-quickness-herald-staff-scepter-shield",
+      "updated": 1798632084273,
+      "roles": [
+        "heal",
+        "quick"
+      ]
+    },
+    {
+      "id": "mya345ue22jl",
+      "name": "Heal Alacrity Paragon - Staff / Mace & Warhorn",
+      "profession": "Warrior",
+      "code": "[&DQILHjM3ShqmAAAAqAAAAAAAAAAAAAAA7gAAAAAAAAAAAAAAAAAAAAAAAAADNQBnAFkAAA==]",
+      "gear": {
+        "Helm": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Magi's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Coat": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Gloves": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Leggings": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Boots": {
+          "stat": "Harrier's",
+          "upgrades": [
+            "Rune of the Monk"
+          ]
+        },
+        "Backpack": {
+          "stat": "Magi's"
+        },
+        "Accessory1": {
+          "stat": "Harrier's"
+        },
+        "Accessory2": {
+          "stat": "Harrier's"
+        },
+        "Amulet": {
+          "stat": "Giver's"
+        },
+        "Ring1": {
+          "stat": "Giver's"
+        },
+        "Ring2": {
+          "stat": "Giver's"
+        },
+        "Relic": {
+          "name": "Relic of the Flock"
+        },
+        "WeaponA1": {
+          "type": "Staff",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Transference",
+            "Sigil of Water"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Mace",
+          "stat": "Magi's",
+          "upgrades": [
+            "Sigil of Paralyzation"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Warhorn",
+          "stat": "Harrier's",
+          "upgrades": [
+            "Sigil of Renewal"
+          ]
+        }
+      },
+      "notes": "Infusions: Healing +5 Agony Infusion\nFood: Bowl of Fruit Salad with Mint Garnish\nUtility: Bountiful Maintenance Oil\nImported from https://snowcrows.com/builds/raids/warrior/heal-alacrity-paragon-staff-mace-warhorn",
+      "updated": 1798634964653,
+      "roles": [
+        "heal",
+        "alac"
+      ],
+      "skillHints": {
+        "0": 14402,
+        "2": 14403,
+        "4": 10586,
+        "6": 10586,
+        "8": 14419
+      }
+    },
+    {
+      "id": "mya347ste5en",
+      "name": "Power Bladesworn - Fierce as Fire - Sword & Pistol",
+      "profession": "Warrior",
+      "code": "[&DQIEHwsVRCmnAAAA8hoAAP0aAADwGgAA/BoAAAAAAAAAAAAAAAAAAAAAAAADWgA2AAUAAA==]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of Infiltration"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of Infiltration"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of Infiltration"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of Infiltration"
+          ]
+        },
+        "Leggings": {
+          "stat": "Assassin's",
+          "upgrades": [
+            "Rune of Infiltration"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of Infiltration"
+          ]
+        },
+        "Backpack": {
+          "stat": "Berserker's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of Peitha"
+        },
+        "WeaponA1": {
+          "type": "Sword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force"
+          ]
+        },
+        "WeaponA2": {
+          "type": "Pistol",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Accuracy"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nInfusions: Precise +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Furious Sharpening Stone\nImported from https://snowcrows.com/builds/raids/warrior/power-bladesworn-faf-sword-pistol",
+      "updated": 1798632106877,
+      "roles": [
+        "power"
+      ],
+      "skillHints": {
+        "0": 14401,
+        "2": 62960,
+        "4": 62967,
+        "6": 68085,
+        "8": 62901
+      }
+    },
+    {
+      "id": "mya349159jk3",
+      "name": "Power Spellbreaker - Dagger & Mace / Sword & Axe",
+      "profession": "Warrior",
+      "code": "[&DQIEHyQ+PT1wAAAAogEAAKkAAACvAAAAnRYAAAAAAAAAAAAAAAAAAAAAAAADWgA2AAUAAA==]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Berserker's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of the Claw"
+        },
+        "WeaponA1": {
+          "type": "Dagger",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force"
+          ]
+        },
+        "WeaponA2": {
+          "type": "Mace",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Air"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Sword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force"
+          ]
+        },
+        "WeaponB2": {
+          "type": "Axe",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Hydromancy"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nFood: Cilantro Lime Sous-Vide Steak\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/warrior/power-spellbreaker-dagger-mace-sword-axe",
+      "updated": 1798632108473,
+      "roles": [
+        "power"
+      ],
+      "skillHints": {
+        "0": 14389,
+        "2": 14502,
+        "4": 14410,
+        "6": 14404,
+        "8": 45333
+      }
+    },
+    {
+      "id": "mya34a5r0fqd",
+      "name": "Power Quickness Berserker - Tactics - Spear / Greatsword",
+      "profession": "Warrior",
+      "code": "[&DQIEHwsVEhnyEqcA1xKtAK0AqQCpAK8AwhKcAAAAAAAAAAAAAAAAAAAAAAACWgA2AAA=]",
+      "gear": {
+        "Helm": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Shoulders": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Coat": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Gloves": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Leggings": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Boots": {
+          "stat": "Berserker's",
+          "upgrades": [
+            "Rune of the Scholar"
+          ]
+        },
+        "Backpack": {
+          "stat": "Berserker's"
+        },
+        "Accessory1": {
+          "stat": "Berserker's"
+        },
+        "Accessory2": {
+          "stat": "Berserker's"
+        },
+        "Amulet": {
+          "stat": "Berserker's"
+        },
+        "Ring1": {
+          "stat": "Berserker's"
+        },
+        "Ring2": {
+          "stat": "Berserker's"
+        },
+        "Relic": {
+          "name": "Relic of the Claw"
+        },
+        "WeaponA1": {
+          "type": "Spear",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Air"
+          ]
+        },
+        "WeaponB1": {
+          "type": "Greatsword",
+          "stat": "Berserker's",
+          "upgrades": [
+            "Sigil of Force",
+            "Sigil of Hydromancy"
+          ]
+        }
+      },
+      "notes": "Infusions: Mighty +5 Agony Infusion\nInfusions: Precise +5 Agony Infusion\nFood: Plate of Coq Au Vin with Salsa\nUtility: Potent Superior Sharpening Stone\nImported from https://snowcrows.com/builds/raids/warrior/power-quickness-berserker-tactics-spear-greatsword",
+      "updated": 1798632109935,
+      "roles": [
+        "power",
+        "quick"
+      ],
+      "skillHints": {
+        "0": 30189,
+        "2": 14516,
+        "4": 14404,
+        "6": 30258,
+        "8": 30343
+      }
+    }
+  ]
+}

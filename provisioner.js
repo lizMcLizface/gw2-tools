@@ -12,6 +12,7 @@ const VENDOR = {
   19704: 8, 19750: 16, 19924: 48,                                      // tin, coal, primordium
   19792: 8, 19789: 16, 19794: 24, 19793: 32, 19791: 48, 19790: 64,    // spools of thread
   46747: 150,                                                          // Thermocatalytic Reagent
+  76839: 56,                                                           // Milling Basin (for Linseed Oil)
 };
 // Items with no recipe in the API that are made from TP materials: id -> [[ingredient, count]].
 const EQUIV = { 43772: [[43773, 25]] }; // Charged Quartz Crystal = 25 Quartz Crystals, charged at a node
@@ -39,9 +40,10 @@ function save(key, value) {
 }
 
 // ---------- API ----------
+// The key goes in access_token: the API's CORS preflight rejects an Authorization header from browsers.
+const withKey = (path, key) => (key ? path + (path.includes("?") ? "&" : "?") + "access_token=" + encodeURIComponent(key) : path);
 async function getJSON(path, key) {
-  const headers = key ? { Authorization: "Bearer " + key } : {};
-  const res = await fetch(API + path, { headers });
+  const res = await fetch(API + withKey(path, key));
   if (res.status === 404 && path.includes("ids=")) return [];
   if (!res.ok) {
     let msg = res.status + " " + res.statusText;
@@ -123,12 +125,14 @@ function makeResolver() {
     if (!r) return null;
     const [outCount, ings, , , sheet] = r;
     let cost = 0, needsSheet = !!sheet;
+    const bound = new Set();
     for (const [ing, n] of ings) {
       const u = unit(ing, stack);
       cost += u.cost * n;
       needsSheet ||= u.how === "craft" && u.sheet;
+      for (const b of u.bound || []) bound.add(b);
     }
-    return { cost: cost / outCount, sheet: needsSheet };
+    return { cost: cost / outCount, sheet: needsSheet, bound: [...bound] };
   }
 
   function unit(id, stack = new Set()) {
@@ -142,23 +146,29 @@ function makeResolver() {
     if (tp < best.cost) best = { cost: tp, how: "tp" };
     if (VENDOR[id] != null && VENDOR[id] < best.cost) best = { cost: VENDOR[id], how: "vendor" };
     const c = craftCost(id, stack);
-    if (c && (c.cost < best.cost || (raw && isFinite(c.cost)))) best = { cost: c.cost, how: "craft", sheet: c.sheet };
+    if (c && (c.cost < best.cost || (raw && isFinite(c.cost)))) best = { cost: c.cost, how: "craft", sheet: c.sheet, bound: c.bound };
+    // Account-bound ingredients with no gold price (map-currency items like Case of Captured Lightning):
+    // count them as free but keep track of them, so the recipe can still be priced.
+    if (!isFinite(best.cost) && !recipeOf(id) && state.items[id]?.bound) best = { cost: 0, how: "bound", bound: [id] };
     stack.delete(id);
     memo.set(id, best);
     return best;
   }
 
-  // The item handed to the provisioner: buy it finished or craft it, whichever is cheaper
-  // (its ingredients follow the intermediates setting), or always buy it with "TP only".
+  // The item handed to the provisioner. Anything craftable is crafted ("craft", the default: dozens of
+  // buy orders for finished rares/exotics won't fill), or crafted/bought whichever is cheaper ("best").
+  // Items with no recipe (ectoplasm, drop-only sigils, raw materials) are always bought.
   function tradeItem(id) {
     if (id === NOTE) return { cost: noteValue(), how: "note" };
     if (typeof id !== "number") return { cost: Infinity, how: null };
+    const c = recipeOf(id) ? craftCost(id, new Set([id])) : null;
+    if (c && $("tradeSource").value === "craft") {
+      return isFinite(c.cost) ? { cost: c.cost, how: "craft", sheet: c.sheet, bound: c.bound } : { cost: Infinity, how: null, uncraftable: true };
+    }
     const tp = tpPrice(id);
     let best = { cost: tp, how: isFinite(tp) ? "tp" : null };
-    if ($("source").value === "tp" && PV_RECIPES[id]) return best;
     if (VENDOR[id] != null && VENDOR[id] < best.cost) best = { cost: VENDOR[id], how: "vendor" };
-    const c = craftCost(id, new Set([id]));
-    if (c && c.cost < best.cost) best = { cost: c.cost, how: "craft", sheet: c.sheet };
+    if (c && c.cost < best.cost) best = { cost: c.cost, how: "craft", sheet: c.sheet, bound: c.bound };
     return best;
   }
 
@@ -172,7 +182,7 @@ const isCooldown = (o) => o.free && o.id !== NOTE;
 
 function priceOption(resolver, [id, qty, , free], tokens) {
   const u = resolver.tradeItem(id);
-  const o = { id, qty, free: !!free, how: u.how, sheet: !!u.sheet, tokens };
+  const o = { id, qty, free: !!free, how: u.how, sheet: !!u.sheet, uncraftable: !!u.uncraftable, bound: u.bound || [], tokens };
   if (isCooldown(o)) return { ...o, cooldown: true, cost: Infinity, perToken: Infinity };
   const cost = u.cost * qty;
   return { ...o, cost, perToken: cost / tokens };
@@ -224,7 +234,7 @@ function itemCell(id, sub, qty) {
   const name = (qty > 1 ? `${qty.toLocaleString()} × ` : "") + nameOf(id);
   return `<div class="mat">${it.icon ? `<img src="${esc(it.icon)}" alt="" loading="lazy">` : ""}<div>${esc(name)}${sub ? `<span class="from">${sub}</span>` : ""}</div></div>`;
 }
-const HOW = { tp: "TP", vendor: "vendor", craft: "craft", note: "Research Notes" };
+const HOW = { tp: "TP", vendor: "vendor", craft: "craft", note: "Research Notes", bound: "account bound — from map currency, not priced" };
 function disciplines(r) {
   const d = r[2].split("/");
   return d.length > 3 ? "any crafter" : d.join(", ");
@@ -237,6 +247,8 @@ function optionTags(o) {
     o.sheet ? `<span class="tag">recipe sheet</span>` : "",
     o.free ? `<span class="tag">no trade limit</span>` : "",
     !isFinite(o.cost) && state.items[o.id]?.bound ? `<span class="tag">account bound</span>` : "",
+    o.uncraftable ? `<span class="tag">can't be crafted from TP materials</span>` : "",
+    o.bound.length ? `<span class="tag">+ ${esc(o.bound.map(nameOf).join(", "))} (account bound, not priced)</span>` : "",
   ].filter(Boolean).join(" ");
 }
 const perTokenSort = (a, b) => (isFinite(a.perToken) ? a.perToken : 1e18) - (isFinite(b.perToken) ? b.perToken : 1e18);
@@ -547,7 +559,7 @@ function init() {
   const regions = [...new Set(PV_VENDORS.map((v) => v.region))];
   $("region").innerHTML += regions.map((r) => `<option>${esc(r)}</option>`).join("");
 
-  const fields = ["buyMode", "source", "intermediates", "region", "tokens", "useStorage", "noteValue"];
+  const fields = ["buyMode", "tradeSource", "intermediates", "region", "tokens", "useStorage", "noteValue"];
   const prefs = load("pv.prefs", {});
   for (const id of fields) {
     if (prefs[id] == null) continue;

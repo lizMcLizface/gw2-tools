@@ -76,9 +76,10 @@ function save(key, value) {
 }
 
 // ---------- API ----------
+// The key goes in access_token: the API's CORS preflight rejects an Authorization header from browsers.
+const withKey = (path, key) => (key ? path + (path.includes("?") ? "&" : "?") + "access_token=" + encodeURIComponent(key) : path);
 async function getJSON(path, key) {
-  const headers = key ? { Authorization: "Bearer " + key } : {};
-  const res = await fetch(API + path, { headers });
+  const res = await fetch(API + withKey(path, key));
   if (!res.ok) {
     let msg = res.status + " " + res.statusText;
     try { const body = await res.json(); if (body.text) msg = body.text; } catch { /* ignore */ }

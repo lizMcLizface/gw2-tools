@@ -8,7 +8,7 @@
 </head>
 <body>
   <header>
-    <nav class="nav"><a href="index.html">Spirit shards</a><a href="research.html">Research notes</a><a href="provisioner.html" aria-current="page">Provisioner tokens</a></nav>
+    <nav class="nav"><a href="index.html">All tools</a><a href="shards.html">Spirit shards</a><a href="research.html">Research notes</a><a href="provisioner.html" aria-current="page">Provisioner tokens</a><a href="clover.html">Mystic clovers</a><a href="builds.html">Build templates</a></nav>
     <h1>Provisioner Token Calculator</h1>
     <p class="sub">Cheapest trade at every Faction Provisioner and tab, with live Trading Post prices</p>
   </header>
@@ -23,10 +23,10 @@
         </select>
       </div>
       <div class="field">
-        <label for="source">Get trade items by</label>
-        <select id="source">
-          <option value="best">Crafting or TP, whichever is cheaper</option>
-          <option value="tp">Buying the finished item on the TP</option>
+        <label for="tradeSource">Weapons, armor, runes to trade in</label>
+        <select id="tradeSource">
+          <option value="craft">Craft them (never buy finished)</option>
+          <option value="best">Craft or buy on TP, whichever is cheaper</option>
         </select>
       </div>
       <div class="field">

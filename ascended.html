@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ascended Crafting Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav class="nav"><a href="index.html">All tools</a><a href="shards.html">Spirit shards</a><a href="research.html">Research notes</a><a href="provisioner.html">Provisioner tokens</a><a href="clover.html">Mystic clovers</a><a href="builds.html">Build templates</a><a href="ascended.html" aria-current="page">Ascended crafting</a><a href="legendary.html">Legendary crafting</a></nav>
+    <h1>Ascended Crafting Calculator</h1>
+    <p class="sub">Pick weapons and armor, get the cost, shopping list and crafting steps, runes and sigils included</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <div class="field">
+        <label for="buyMode">Buy materials via</label>
+        <select id="buyMode">
+          <option value="buy">Buy orders (cheaper, slow)</option>
+          <option value="sell">Instant buy (from listings)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="intermediates">Intermediates (ingots, inscriptions, …)</label>
+        <select id="intermediates">
+          <option value="cheapest">Buy on TP when cheaper</option>
+          <option value="raw">Craft from raw materials</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="method">Get the stats by</label>
+        <select id="method">
+          <option value="best">Whatever is easier (see below)</option>
+          <option value="direct">Crafting them directly</option>
+          <option value="swap">Stat swap in the Mystic Forge</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="base">Swap from</label>
+        <select id="base"></select>
+      </div>
+      <div class="field check">
+        <label><input id="useOwned" type="checkbox" checked> Subtract what I own (needs API key)</label>
+      </div>
+      <div class="field actions">
+        <button id="refresh" type="button">Refresh</button>
+        <span id="status" class="status"></span>
+      </div>
+    </section>
+
+    <details class="sc-help intro">
+      <summary>How the stat swap works</summary>
+      <p class="note">Craft the piece with stats whose recipe you know, then put it in the Mystic Forge with one exotic inscription (weapon) or insignia (armor) of the stats you want,
+        5 Globs of Ectoplasm and an Anthology of Heroes (10 Spirit Shards at Miyani). No ascended recipe for the wanted stats is needed. Slot the rune or sigils and infusions
+        <strong>after</strong> the swap: anything in the piece is destroyed.<br>
+        <em>Whatever is easier</em> takes, in this order: the way that needs no unavailable materials, the fewest recipes you haven't learned (key with <code>unlocks</code>), the fewest special
+        account-bound materials, then the lower price. Each item can be set on its own.</p>
+    </details>
+
+    <div id="buildBanner"></div>
+
+    <section class="panel">
+      <div class="table-head">
+        <h2>Add items</h2>
+        <span class="recipe">Set the stats, then click weapons and armor pieces. New items get the stats, rune and sigils chosen here.</span>
+      </div>
+      <div class="controls compact">
+        <div class="field">
+          <label for="stat">Stats</label>
+          <select id="stat"></select>
+        </div>
+        <div class="field">
+          <label for="rune">Rune</label>
+          <input id="rune" type="text" list="runeList" placeholder="none">
+        </div>
+        <div class="field">
+          <label for="sigil1">Sigil 1</label>
+          <input id="sigil1" type="text" list="sigilList" placeholder="none">
+        </div>
+        <div class="field">
+          <label for="sigil2">Sigil 2</label>
+          <input id="sigil2" type="text" list="sigilList" placeholder="none">
+        </div>
+      </div>
+      <div class="role-filter ac-pick">
+        <div class="fgroup"><span class="rf-label">Weapons</span><div id="weaponTiles" class="fgroup-items"></div></div>
+        <div class="fgroup"><span class="rf-label">Armor class</span><div id="weightTiles" class="fgroup-items"></div></div>
+        <div class="fgroup"><span class="rf-label">Armor</span><div id="armorTiles" class="fgroup-items"></div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="table-head">
+        <h2>To craft</h2>
+        <span class="bt-actions">
+          <button id="allStat" type="button" class="secondary small">Set all to these stats</button>
+          <button id="clearList" type="button" class="secondary small">Clear</button>
+        </span>
+      </div>
+      <div id="list"></div>
+    </section>
+
+    <div id="result"></div>
+    <section class="panel" id="tree" hidden></section>
+    <p><button id="resetChoices" type="button" class="secondary small" hidden></button></p>
+
+    <details class="panel" id="accountPanel">
+      <summary>Account (optional API key)</summary>
+      <p class="note">Shared with the other pages. A key with <code>account</code>, <code>inventories</code> and <code>characters</code> subtracts what's in material storage, bank, shared slots and
+        character bags, and lets the daily-cooldown materials you already have be used. With <code>unlocks</code>, recipes you haven't learned are marked. Stored only in this browser.</p>
+      <div class="field inline">
+        <input id="apiKey" type="password" placeholder="Paste API key" autocomplete="off" spellcheck="false">
+        <button id="saveKey" type="button">Save</button>
+        <button id="clearKey" type="button" class="secondary">Clear</button>
+      </div>
+      <div id="accountInfo" class="note"></div>
+    </details>
+
+    <datalist id="runeList"></datalist>
+    <datalist id="sigilList"></datalist>
+  </main>
+
+  <footer>
+    Recipes and prices from <code>api.guildwars2.com</code>. Daily-cooldown materials are only used as far as you already have them; the refined material is bought on the Trading Post for the rest.
+    Account-bound materials have no gold price and are listed separately. Recipe sheets are not included in the cost. Not affiliated with ArenaNet.
+  </footer>
+
+  <script src="api-key.js"></script>
+  <script src="builds-data.js"></script>
+  <script src="ascended-data.js"></script>
+  <script src="craft-tree.js"></script>
+  <script src="ascended.js"></script>
+</body>
+</html>

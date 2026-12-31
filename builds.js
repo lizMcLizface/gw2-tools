@@ -555,11 +555,11 @@ function cardHtml(t) {
     bars = `<div class="bars note">Loading skills…</div>`;
   }
   const ready = readinessBadge(t);
-  return `<button type="button" class="tpl ink prof-${prof}${t.id === state.selected ? " on" : ""}" data-id="${t.id}">
+  return `<div class="tpl-wrap"><button type="button" class="tpl ink prof-${prof}${t.id === state.selected ? " on" : ""}" data-id="${t.id}">
     ${big ? `<img class="tpl-icon" src="${esc(big)}" ${tipAttr({ t: "spec", id: t.id })} alt="">` : ""}
     <span class="tpl-body"><span class="tpl-title"><strong>${esc(t.name)}</strong>${roleBadges(t)}</span><span class="from">${esc(specLine)}</span>${bars}</span>
     ${ready ? `<span class="tpl-ready">${ready}</span>` : ""}
-  </button>`;
+  </button>${craftLinkHtml(t)}</div>`;
 }
 
 // ---------- hover tooltips (cards) ----------
@@ -1147,7 +1147,43 @@ function readiness(t) {
   const tab = res.tabs.find((x) => x.specOk && x.skillOk);
   const tabLine = res.hasBuild ? (tab ? `Build saved in tab ${tab.tab}${tab.name ? ` “${tab.name}”` : ""}` : "Build not saved in a build tab yet") : "";
   const eqLine = res.eqTab ? `Equipment tab ${res.eqTab}${res.eqTabName ? ` “${res.eqTabName}”` : ""}` : "";
-  return (state.readiness[t.id] = { key, level, label, char: char.name, lines, sections, asOf, tabLine, eqLine, ready: n("ok"), total: rows.length });
+  return (state.readiness[t.id] = { key, level, label, craft: craftPayload(t, res, char.name), char: char.name, lines, sections, asOf, tabLine, eqLine, ready: n("ok"), total: rows.length });
+}
+// ---------- link to the ascended crafting page ----------
+// With a character picked for the profession: only what it's missing (from its gear check). Otherwise the whole
+// gear setup. Trinkets and relics aren't made there, so they're only named.
+function craftPayload(t, res, charName) {
+  const gear = [], ups = {}, skipped = new Set();
+  const addUps = (kind, names) => { for (const n of names) ups[kind + "|" + n] = (ups[kind + "|" + n] || 0) + 1; };
+  const skip = (slot) => skipped.add(slot.kind === "relic" ? "relic" : "trinkets");
+  if (res) {
+    for (const r of res.rows) {
+      const missing = r.status === "missing";
+      if (r.slot.kind === "trinket" || r.slot.kind === "relic") { if (missing || r.status === "unknown") skip(r.slot); continue; }
+      const lacking = (r.upFrom || []).filter((u) => !u.from).map((u) => u.name);
+      if (missing) gear.push([r.slot.kind === "armor" ? r.slot.piece : r.need.type, r.need.stat || "", lacking]);
+      else addUps(r.slot.kind === "armor" ? "rune" : "sigil", lacking);
+    }
+  } else {
+    for (const slot of SLOTS) {
+      const g = t.gear?.[slot.key] || {};
+      if (!slotVisible(slot, t)) continue;
+      if (slot.kind === "trinket" || slot.kind === "relic") { if (g.stat || g.name) skip(slot); continue; }
+      if (slot.hand === "off" && isTwoHand(t.profession, t.gear[slot.pair]?.type)) continue;
+      if (slot.kind === "weapon" ? !g.type : !g.stat && !g.upgrades?.some(Boolean)) continue;
+      gear.push([slot.kind === "armor" ? slot.piece : g.type, g.stat || "", (g.upgrades || []).slice(0, upgradeCount(slot, g, t.profession)).filter(Boolean)]);
+    }
+  }
+  return { name: t.name, weight: WEIGHT[t.profession], checked: res ? charName : "", gear,
+    ups: Object.entries(ups).map(([k, n]) => [...k.split("|"), n]), skipped: [...skipped] };
+}
+const craftHref = (p) => "ascended.html#build=" + encodeURIComponent(JSON.stringify(p));
+const craftable = (p) => p.gear.length + p.ups.length > 0;
+function craftLinkHtml(t) {
+  if (!state.professions) return ""; // two-handed weapons aren't known yet
+  const p = readiness(t)?.craft || craftPayload(t);
+  if (!craftable(p)) return "";
+  return `<a class="tpl-craft" href="${esc(craftHref(p))}" title="Open the ascended crafting page with ${p.checked ? `what ${esc(p.checked)} is missing` : "this build's gear"}">${p.checked ? "Craft missing" : "Craft gear"}</a>`;
 }
 function upIcon(kind, name) {
   const list = kind === "rune" ? D.runes : kind === "sigil" ? D.sigils : kind === "relic" ? D.relics : null;
@@ -1413,6 +1449,8 @@ function renderCheck(t, char, res) {
     html += `<tr><td class="left">${r.slot.label}</td><td class="left">${esc(wanted)}</td><td class="left"><span class="${cls}">${sym} ${label}</span></td><td class="left">${item}</td><td class="left">${ups}</td></tr>`;
   }
   html += `</tbody></table></div>`;
+  const craft = craftPayload(t, res, char.name);
+  if (craftable(craft)) html += `<p><a class="filebtn" href="${esc(craftHref(craft))}">Craft what's missing</a></p>`;
   if (res.hasBuild && res.tabs.length) {
     const match = res.tabs.filter((x) => x.specOk && x.skillOk);
     html += `<h3 class="sub-head">Build tabs</h3><p class="note">${match.length

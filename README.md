@@ -65,6 +65,33 @@ Build and gear templates per profession, stored in your browser:
 
 `node tools/build-builds-data.mjs` regenerates `builds-data.js` (rune, sigil and relic names and stat combos from the official API).
 
+## Ascended Crafting Calculator (`ascended.html`)
+
+What it costs to craft ascended weapons and armor, with their runes and sigils:
+
+- pick stats (default Berserker's, i.e. Zojja's), click weapon types and armor pieces per armor class; every line keeps its own stats, rune and sigils
+- buy orders or instant buy; each intermediate is crafted or bought, whichever is cheaper, or everything is crafted from raw materials
+- daily-cooldown materials (Mithrillium, Silk Weaving Thread, Elonian Cord, Elder Spirit Residue, Charged Quartz) are only used as far as the account already has them; for the rest the refined material (Deldrimor Steel, Damask, …) is bought
+- stat swap: craft stats you know, then change them in the Mystic Forge (exotic inscription/insignia, 5 Globs of Ectoplasm, Anthology of Heroes). By default each piece takes the easier way: available materials, then learned recipes (key with `unlocks`), then fewest special account-bound materials, then price
+- with an API key, material storage, bank, shared slots and character bags are subtracted; account-bound materials are listed without a price
+- *Craft missing* on a build template card opens the page with the pieces, runes and sigils that profession's character lacks (*Craft gear*, the whole setup, without a character)
+
+`node tools/build-ascended-data.mjs` regenerates `ascended-data.js` from the official API. It also corrects a few API recipes that name the wrong output item, going by the parts they use.
+
+## Legendary Crafting Calculator (`legendary.html`)
+
+What legendary armor (all sets, three armor classes), weapons, trinkets, back items, runes, sigils and relics cost to craft:
+
+- crafting tree with two views: *Cost* (every ingredient with amount, price and where it comes from) and *Crafting steps* (only what has to be crafted, with ticks). In the tree, switch an item between buying and crafting, pick another recipe where there are several, or mark something as owned
+- gold cost, spirit shards, provisioner tokens and legendary insights, a shopping list, and a list of what gold can't buy
+- with an API key, everything on the account is subtracted, worn precursors included; legendaries already in the armory are outlined
+- Mystic Clovers use the average chance set on the clover page
+
+The ascended page has the same tree (`craft-tree.js`: the shared planner and tree view).
+
+`node tools/build-legendary-data.mjs` regenerates `legendary-data.js`. Crafting recipes come from the official API. Mystic Forge recipes aren't in it: they are taken from
+[GW2 Visualizer](https://github.com/BrettWhitson/gw2-visualizer), which derives them from the [Guild Wars 2 Wiki](https://wiki.guildwars2.com/). That data and `legendary-data.js` are under the GNU Free Documentation License 1.3 (`LICENSE-GFDL-1.3.txt`).
+
 Live at https://liz.moe/gw2-tools/
 
-No build step: open `index.html` or serve the folder (`python -m http.server`).
+No build step: open `index.html` or serve the folder (`python -m http.server --bind 127.0.0.1`). On localhost, a key in `api-key.local.txt` (git-ignored) is used when the browser has none saved.

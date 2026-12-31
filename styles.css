@@ -119,7 +119,7 @@ details summary { cursor: pointer; font-weight: 600; }
 footer { color: var(--muted); font-size: .8rem; padding-bottom: 30px; }
 code { background: #111317; padding: 1px 4px; border-radius: 3px; font-size: .85em; }
 
-.nav { display: flex; gap: 14px; margin-bottom: 10px; font-size: .88rem; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 10px; font-size: .88rem; }
 .nav a { color: var(--muted); text-decoration: none; }
 .nav a:hover { color: var(--text); }
 .nav a[aria-current] { color: var(--accent); }
@@ -171,7 +171,7 @@ input.bad { border-color: var(--bad); }
 .field.inline.tight input { flex: 0 1 200px; }
 .bt-actions { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
 .bt-actions .small { margin-left: 0; }
-.filebtn { display: inline-block; border: 1px solid var(--border); border-radius: 5px; padding: 4px 10px; font-size: .85rem; cursor: pointer; font-weight: 600; }
+.filebtn { color: var(--text); text-decoration: none; display: inline-block; border: 1px solid var(--border); border-radius: 5px; padding: 4px 10px; font-size: .85rem; cursor: pointer; font-weight: 600; }
 button.danger { color: var(--bad); border-color: #5a3434; }
 .prof-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
 .prof-tile { position: relative; width: 74px; padding: 6px 4px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px; background: transparent; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); font-weight: 500; }
@@ -357,3 +357,61 @@ button.role.on { opacity: 1; background: color-mix(in srgb, var(--c) 18%, transp
 .sort-row { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin: -6px 0 8px; }
 .sort-row label { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; }
 .sort-row select { font-size: .85rem; padding: 3px 8px; }
+
+/* ascended crafting */
+.ac-pick { margin: 6px 0 0; }
+.ac-pick .fgroup-items .small { margin-left: 4px; }
+table.ac-list th { cursor: default; }
+table.ac-list td { padding: 6px; }
+table.ac-list td:first-child { white-space: normal; min-width: 190px; }
+table.ac-list select { width: 172px; }
+table.ac-list .ac-ups { display: flex; flex-direction: column; gap: 4px; }
+table.ac-list input[type=text] { width: 172px; padding: 3px 6px; }
+.ac-via { margin-top: 4px; }
+.ac-via select { font-size: .8rem; padding: 2px 6px; }
+.ac-via .from .from { display: inline; margin-left: 4px; }
+input.ac-count { width: 64px; }
+.ac-del { margin-left: 0; }
+.ac-banner { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; border-color: var(--accent); }
+.ac-banner a { color: var(--text); text-decoration: none; }
+.tag.warn { border-color: currentColor; }
+/* build cards: the craft link sits on the card, but outside its button */
+.tpl-wrap { position: relative; display: flex; min-width: 0; }
+.tpl-wrap .tpl { flex: 1; min-width: 0; }
+.tpl-craft { position: absolute; right: 10px; bottom: 9px; padding: 2px 9px; border: 1px solid var(--border); border-radius: 5px; background: #15171a; color: var(--text); font-size: .78rem; font-weight: 600; text-decoration: none; }
+.tpl-craft:hover, .tpl-craft:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+/* crafting tree (ascended and legendary pages) */
+.ct, .ct ul { list-style: none; margin: 0; padding: 0; }
+.ct { min-width: 520px; }
+.ct ul { margin-left: 15px; padding-left: 10px; border-left: 1px solid var(--border); }
+.ct details summary { font-weight: 400; list-style: none; }
+.ct details summary::-webkit-details-marker { display: none; }
+.ct-row { display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 20px; border-radius: 4px; position: relative; }
+.ct-row:hover { background: rgba(255, 255, 255, .04); }
+summary.ct-row::before { content: "▸"; position: absolute; left: 5px; color: var(--muted); }
+details[open] > summary.ct-row::before { content: "▾"; }
+.ct-row img { width: 26px; height: 26px; border-radius: 4px; flex: none; }
+.ct-name { flex: 1; min-width: 0; }
+.ct-unit { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+.ct-cost { min-width: 116px; text-align: right; white-space: nowrap; }
+.ct-plus { color: var(--muted); margin-left: 3px; }
+.ct .tag.ok { color: var(--good); }
+.ct .tag.buy { color: var(--gold); }
+.ct-switch { padding: 1px 7px; font-size: .75rem; margin-left: 6px; }
+@media (hover: hover) {
+  .ct-switch { opacity: 0; }
+  .ct-row:hover .ct-switch, .ct-switch:focus-visible { opacity: 1; }
+}
+.ct-version { padding: 1px 6px; font-size: .78rem; margin-left: 6px; max-width: 260px; }
+.ct-isdone > .ct-row, .ct-isdone > details > summary { opacity: .5; }
+.lg-got { outline: 1px solid var(--good); }
+@media (max-width: 640px) {
+  .ct { min-width: 0; }
+  .ct ul { margin-left: 6px; padding-left: 5px; }
+  .ct-row { flex-wrap: wrap; gap: 2px 6px; padding-left: 16px; }
+  .ct-row img { width: 22px; height: 22px; }
+  .ct-name { flex-basis: calc(100% - 60px); }
+  .ct-unit { display: none; }
+  .ct-cost { margin-left: auto; min-width: 0; font-size: .88rem; }
+}
